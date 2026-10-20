@@ -128,6 +128,9 @@
     font-family:var(--mono);font-size:12px;background:#f4f6f9;border:1px solid #e8ecf3;
     padding:1px 5px;border-radius:5px;color:#243044;word-break:break-all;
   }
+  .repo a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .repo a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  a code:hover{border-color:var(--accent);color:var(--accent)}
   .repo{display:block;margin-top:5px;color:var(--muted);font-family:var(--mono);font-size:11.5px;word-break:break-all}
   .lang{font-size:12.5px;color:#2f3948}
   .venue{font-size:12.5px;color:#2f3948;line-height:1.45}
@@ -156,10 +159,10 @@
   <div class="wrap">
     <p class="eyebrow">Open-Source Silicon · Digital ASIC · 2026</p>
     <h1>开源数字芯片设计地图</h1>
-    <p class="sub">43 个可获取 RTL 的数字芯片设计，加速器优先、CPU 其次；每条标注论文/仓库来源、实现语言、流片状态与 RTL 代码目录。流片是加分项，不是门槛。<a href="enterprise-open-source-2026.html" style="color:var(--accent);text-decoration:none;font-weight:600">　企业维度盘点（49 家）→</a></p>
+    <p class="sub">46 个可获取 RTL 的数字芯片设计，加速器优先、CPU 其次；每条标注论文/仓库来源、实现语言、流片状态与 RTL 代码目录。流片是加分项，不是门槛。<a href="enterprise-open-source-2026.html" style="color:var(--accent);text-decoration:none;font-weight:600">　企业维度盘点（49 家）→</a></p>
     <div class="stats">
-      <div class="stat"><b id="s-total">43</b><span>收录设计</span></div>
-      <div class="stat ok"><b id="s-yes">20</b><span>已流片（有公开证据）</span></div>
+      <div class="stat"><b id="s-total">46</b><span>收录设计</span></div>
+      <div class="stat ok"><b id="s-yes">23</b><span>已流片（有公开证据）</span></div>
       <div class="stat warn"><b id="s-partial">6</b><span>物理实现 / 间接流片</span></div>
       <div class="stat dim"><b id="s-no">17</b><span>未见公开流片 / 不适用</span></div>
     </div>
@@ -221,6 +224,193 @@
 </main>
 
 <script>
+const LINKS = {
+  "Gemmini": {
+    "repo": "https://github.com/ucb-bar/gemmini",
+    "path": "https://github.com/ucb-bar/gemmini/tree/master/src/main/scala/gemmini"
+  },
+  "NVDLA": {
+    "repo": "https://github.com/nvdla/hw",
+    "path": "https://github.com/nvdla/hw/tree/nvdlav1/vmod"
+  },
+  "VTA": {
+    "repo": "https://github.com/apache/tvm-vta",
+    "path": "https://github.com/apache/tvm-vta/tree/main/hardware"
+  },
+  "MAERI": {
+    "repo": "https://github.com/maeri-project/MAERI_bsv",
+    "path": "https://github.com/maeri-project/MAERI_bsv/tree/master/src"
+  },
+  "SIGMA": {
+    "repo": "https://github.com/gt-synergy-lab/SIGMA",
+    "path": "https://github.com/gt-synergy-lab/SIGMA/tree/master/vmod"
+  },
+  "DNNWeaver": {
+    "repo": "https://bitbucket.org/hsharma35/dnnweaver.public",
+    "path": "https://bitbucket.org/hsharma35/dnnweaver.public/src/master/fpga/"
+  },
+  "Spatial": {
+    "repo": "https://github.com/stanford-ppl/spatial",
+    "path": "https://github.com/stanford-ppl/spatial/tree/master/src"
+  },
+  "OpenTPU": {
+    "repo": "https://github.com/UCSBarchLab/OpenTPU",
+    "path": "https://github.com/UCSBarchLab/OpenTPU"
+  },
+  "RedMule": {
+    "repo": "https://github.com/pulp-platform/redmule",
+    "path": "https://github.com/pulp-platform/redmule/tree/devel/rtl"
+  },
+  "Ara": {
+    "repo": "https://github.com/pulp-platform/ara",
+    "path": "https://github.com/pulp-platform/ara/tree/main/hardware"
+  },
+  "Spatz": {
+    "repo": "https://github.com/pulp-platform/spatz",
+    "path": "https://github.com/pulp-platform/spatz/tree/main/hw"
+  },
+  "Snitch": {
+    "repo": "https://github.com/pulp-platform/snitch",
+    "path": "https://github.com/pulp-platform/snitch/tree/master/hw"
+  },
+  "Vicuna": {
+    "repo": "https://github.com/vproc/vicuna",
+    "path": "https://github.com/vproc/vicuna/tree/main/rtl"
+  },
+  "Hwacha": {
+    "repo": "https://github.com/ucb-bar/hwacha",
+    "path": "https://github.com/ucb-bar/hwacha/tree/master/src/main/scala"
+  },
+  "Occamy": {
+    "repo": "https://github.com/pulp-platform/occamy",
+    "path": "https://github.com/pulp-platform/occamy/tree/main/hw"
+  },
+  "Mempool": {
+    "repo": "https://github.com/pulp-platform/mempool",
+    "path": "https://github.com/pulp-platform/mempool/tree/main/hardware"
+  },
+  "CGRA-ME 2.0": {
+    "repo": "https://cgra-me.ece.utoronto.ca/",
+    "path": "https://cgra-me.ece.utoronto.ca/"
+  },
+  "OpenTitan": {
+    "repo": "https://github.com/lowrisc/opentitan",
+    "path": "https://github.com/lowrisc/opentitan/tree/master/hw"
+  },
+  "Caliptra": {
+    "repo": "https://github.com/chipsalliance/caliptra-rtl",
+    "path": "https://github.com/chipsalliance/caliptra-rtl/tree/main/src"
+  },
+  "XiangShan（香山）": {
+    "repo": "https://github.com/OpenXiangShan/XiangShan",
+    "path": "https://github.com/OpenXiangShan/XiangShan/tree/kunminghu-v3/src/main/scala/xiangshan"
+  },
+  "BOOM / SonicBOOM": {
+    "repo": "https://github.com/riscv-boom/riscv-boom",
+    "path": "https://github.com/riscv-boom/riscv-boom/tree/master/src/main/scala"
+  },
+  "Rocket Chip": {
+    "repo": "https://github.com/chipsalliance/rocket-chip",
+    "path": "https://github.com/chipsalliance/rocket-chip/tree/master/src/main/scala/rocket"
+  },
+  "OpenC910": {
+    "repo": "https://github.com/T-Head-Semi/openc910",
+    "path": "https://github.com/T-Head-Semi/openc910/tree/main/C910_RTL_FACTORY/gen_rtl"
+  },
+  "BlackParrot": {
+    "repo": "https://github.com/black-parrot/black-parrot",
+    "path": "https://github.com/black-parrot/black-parrot/tree/master/bp_be"
+  },
+  "CVA6（Ariane）": {
+    "repo": "https://github.com/openhwgroup/cva6",
+    "path": "https://github.com/openhwgroup/cva6/tree/master/core"
+  },
+  "Ibex": {
+    "repo": "https://github.com/lowRISC/ibex",
+    "path": "https://github.com/lowRISC/ibex/tree/master/rtl"
+  },
+  "E203（蜂鸟）": {
+    "repo": "https://github.com/riscv-mcu/e203_hbirdv2",
+    "path": "https://github.com/riscv-mcu/e203_hbirdv2/tree/master/rtl"
+  },
+  "VexRiscv": {
+    "repo": "https://github.com/SpinalHDL/VexRiscv",
+    "path": "https://github.com/SpinalHDL/VexRiscv/tree/master/src/main/scala/vexriscv"
+  },
+  "NaxRiscv": {
+    "repo": "https://github.com/SpinalHDL/NaxRiscv",
+    "path": "https://github.com/SpinalHDL/NaxRiscv/tree/main/src/main/scala/naxriscv"
+  },
+  "SERV": {
+    "repo": "https://github.com/olofk/serv",
+    "path": "https://github.com/olofk/serv/tree/main/rtl"
+  },
+  "PicoRV32": {
+    "repo": "https://github.com/YosysHQ/picorv32",
+    "path": "https://github.com/YosysHQ/picorv32/blob/main/picorv32.v"
+  },
+  "NEORV32": {
+    "repo": "https://github.com/stnolting/neorv32",
+    "path": "https://github.com/stnolting/neorv32/tree/main/rtl/core"
+  },
+  "SCR1": {
+    "repo": "https://github.com/syntacore/scr1",
+    "path": "https://github.com/syntacore/scr1/tree/master/src/core"
+  },
+  "VeeR EH1": {
+    "repo": "https://github.com/chipsalliance/Cores-VeeR-EH1",
+    "path": "https://github.com/chipsalliance/Cores-VeeR-EH1/tree/main/design"
+  },
+  "Shakti C-Class": {
+    "repo": "https://gitlab.com/shaktiproject/cores",
+    "path": "https://gitlab.com/shaktiproject/cores/-/tree/master/c-class"
+  },
+  "OpenPiton": {
+    "repo": "https://github.com/PrincetonUniversity/openpiton",
+    "path": "https://github.com/PrincetonUniversity/openpiton/tree/openpiton/piton/design"
+  },
+  "OpenSPARC T1": {
+    "repo": "https://www.oracle.com/servers/technologies/opensparc-t1-page.html",
+    "path": "https://www.oracle.com/servers/technologies/opensparc-t1-page.html"
+  },
+  "NutShell（果壳）": {
+    "repo": "https://github.com/OSCPU/NutShell",
+    "path": "https://github.com/OSCPU/NutShell/tree/master/src"
+  },
+  "Vortex": {
+    "repo": "https://github.com/vortexgpgpu/vortex",
+    "path": "https://github.com/vortexgpgpu/vortex/tree/master/hw"
+  },
+  "Nyuzi": {
+    "repo": "https://github.com/jbush001/NyuziProcessor",
+    "path": "https://github.com/jbush001/NyuziProcessor/tree/master/rtl"
+  },
+  "MIAOW": {
+    "repo": "https://github.com/VerticalResearchGroup/miaow",
+    "path": "https://github.com/VerticalResearchGroup/miaow/tree/master/src/verilog"
+  },
+  "LEON3": {
+    "repo": "https://www.gaisler.com/index.php/downloads/leongrlib",
+    "path": "https://www.gaisler.com/index.php/downloads/leongrlib"
+  },
+  "mor1kx": {
+    "repo": "https://github.com/openrisc/mor1kx",
+    "path": "https://github.com/openrisc/mor1kx/tree/master/rtl"
+  },
+  "C906（玄铁）": {
+    "repo": "https://github.com/XUANTIE-RV/openc906",
+    "path": "https://github.com/XUANTIE-RV/openc906/tree/main/C906_RTL_FACTORY/gen_rtl"
+  },
+  "CV32E40P（RI5CY）": {
+    "repo": "https://github.com/openhwgroup/cv32e40p",
+    "path": "https://github.com/openhwgroup/cv32e40p/tree/master/rtl"
+  },
+  "Celerity": {
+    "repo": "https://opencelerity.org/",
+    "path": "https://github.com/bespoke-silicon-group/bsg_manycore/tree/master/v"
+  }
+};
+
 const DATA = [
   // ===== 加速器 =====
   {n:"Gemmini", c:"acc", s:"systolic array DNN 加速器生成器", v:"DAC 2021（最佳论文，UC Berkeley）", l:"Chisel→Verilog", t:"yes", tn:"生成器产出的加速器已流片", r:"ucb-bar/gemmini", p:"src/main/scala/gemmini/"},
@@ -253,7 +443,9 @@ const DATA = [
   {n:"BlackParrot", c:"cpu", s:"Linux-capable 多核 RV64GC", v:"IEEE Micro 2020（Boston University）", l:"SystemVerilog", t:"yes", tn:"12nm 四核 / 双核宿主；28nm 异构双核", r:"black-parrot/black-parrot", p:"bp_fe/、bp_be/、bp_me/、bp_top/"},
   {n:"CVA6（Ariane）", c:"cpu", s:"应用级顺序 RV64GC，Linux 可跑", v:"ETH Zurich/PULP；OpenHW Group", l:"SystemVerilog", t:"yes", tn:"Ariane 22nm FDX（1.7GHz 级）", r:"openhwgroup/cva6", p:"core/、corev_apu/"},
   {n:"Ibex", c:"cpu", s:"嵌入式 RV32IMC，2/3 级流水", v:"lowRISC（OpenTitan 的 CPU）", l:"SystemVerilog", t:"yes", tn:"作为 OpenTitan Earl Grey 双锁步核流片", r:"lowRISC/ibex", p:"rtl/"},
+  {n:"CV32E40P（RI5CY）", c:"cpu", s:"嵌入式 RV32IMFCXpulp，4 级顺序，PULP 扩展", v:"OpenHW Group（源自 PULP RI5CY）；TVLSI 2017", l:"SystemVerilog", t:"yes", tn:"RI5CY 已在 SMIC130/UMC65/TSMC55LP/TSMC40LP/GF22FDX 流片（如 Mr. Wolf）", r:"openhwgroup/cv32e40p", p:"rtl/"},
   {n:"E203（蜂鸟）", c:"cpu", s:"超低功耗 RV32IMC", v:"芯来科技（Nuclei）开源", l:"Verilog", t:"no", tn:"公开记录未见（FPGA 为主）", r:"riscv-mcu/e203_hbirdv2", p:"rtl/"},
+  {n:"C906（玄铁）", c:"cpu", s:"嵌入式/应用级 RV64，5 级顺序（C910 同代小核）", v:"平头哥 2021 开源（Apache-2.0）", l:"Verilog", t:"yes", tn:"用于全志 D1 等量产 SoC", r:"XUANTIE-RV/openc906", p:"C906_RTL_FACTORY/gen_rtl/"},
   {n:"VexRiscv", c:"cpu", s:"可配置 RV32/RV64，插件式流水线", v:"SpinalHDL 社区", l:"SpinalHDL→Verilog", t:"partial", tn:"多款第三方 SoC/ASIC 采用，官方未统一披露", r:"SpinalHDL/VexRiscv", p:"src/main/scala/vexriscv/"},
   {n:"NaxRiscv", c:"cpu", s:"乱序 RV32/RV64，LiteX 友好", v:"SpinalHDL 社区", l:"SpinalHDL→Verilog", t:"no", tn:"FPGA/LiteX 为主", r:"SpinalHDL/NaxRiscv", p:"src/main/scala/naxriscv/"},
   {n:"SERV", c:"cpu", s:"位串行 RV32I，极小面积", v:"Olof Kindgren", l:"Verilog", t:"yes", tn:"SKY130 OpenMPW 等开源流片", r:"olofk/serv", p:"rtl/"},
@@ -263,11 +455,12 @@ const DATA = [
   {n:"VeeR EH1", c:"cpu", s:"嵌入式 RV32IMC，双线程", v:"Western Digital / CHIPS Alliance", l:"Verilog", t:"partial", tn:"厂商称已产品化验证；开源版无独立流片披露", r:"chipsalliance/Cores-VeeR-EH1", p:"design/（ifu/、exu/、lsu/、dec/）"},
   {n:"Shakti C-Class", c:"cpu", s:"嵌入式/应用级 RV64，印度国家处理器计划", v:"IIT Madras", l:"Bluespec SystemVerilog", t:"yes", tn:"RISECREEK 22nm Intel FFL（350MHz）；RIMO 180nm", r:"gitlab.com/shaktiproject/cores", p:"c-class/（BSV 源码）"},
   {n:"OpenPiton", c:"cpu", s:"众核框架（SPARC v9，可换 RISC-V 核）", v:"ASPLOS 2016（Princeton）", l:"Verilog", t:"yes", tn:"Piton 25 核 32nm SOI、1GHz", r:"PrincetonUniversity/openpiton", p:"piton/design/*/rtl/"},
+  {n:"Celerity", c:"cpu", s:"16nm 511 核 RISC-V 分层加速器 SoC（5 Rocket + 496 manycore + 10 低功耗核 + BNN）", v:"IEEE Micro 2018（UCSD/Michigan/Cornell）", l:"Chisel/Verilog", t:"yes", tn:"TSMC 16nm FFC，385M 晶体管，已流片", r:"bespoke-silicon-group/bsg_manycore", p:"opencelerity.org 源码包；众核 v/"},
   {n:"OpenSPARC T1", c:"cpu", s:"8 核 32 线程 SPARC v9", v:"Sun Microsystems 2006 开源", l:"Verilog", t:"yes", tn:"UltraSPARC T1 90nm（2005）", r:"官方发布包（Oracle）", p:"design/"},
   {n:"NutShell（果壳）", c:"cpu", s:"教学/研究 RV64GC SoC", v:"一生一芯（RISC-V Summit 2020）", l:"Chisel", t:"yes", tn:"中芯国际 110nm，跑 Linux/UCAS-Core", r:"OSCPU/NutShell", p:"src/"},
   {n:"Vortex", c:"cpu", s:"RISC-V SIMT GPGPU", v:"Georgia Tech 开源项目", l:"SystemVerilog", t:"no", tn:"FPGA 与 28nm 综合流程", r:"vortexgpgpu/vortex", p:"hw/"},
   {n:"Nyuzi", c:"cpu", s:"GPGPU（教学/研究）", v:"Jeff Bush", l:"SystemVerilog / Verilog", t:"no", tn:"无", r:"jbush001/NyuziProcessor", p:"rtl/"},
-  {n:"MIAOW", c:"cpu", s:"GPGPU（AMD 开源 RTL）", v:"ISCA 2015", l:"Verilog", t:"no", tn:"无", r:"miaow-gpu/miaow", p:"src/"},
+  {n:"MIAOW", c:"cpu", s:"GPGPU（AMD 开源 RTL）", v:"ISCA 2015", l:"Verilog", t:"no", tn:"无", r:"VerticalResearchGroup/miaow", p:"src/verilog/"},
   {n:"LEON3", c:"cpu", s:"SPARC V8 嵌入式核", v:"Cobham Gaisler GRLIB", l:"VHDL", t:"yes", tn:"航天/工业多款芯片（GR716 等）", r:"GRLIB 发布包", p:"lib/gaisler/leon3/"},
   {n:"mor1kx", c:"cpu", s:"OpenRISC 1000 实现", v:"OpenCores", l:"Verilog", t:"partial", tn:"ORSoC 等商用流片，公开记录零散", r:"openrisc/mor1kx", p:"rtl/"}
 ];
@@ -282,6 +475,13 @@ const countEl = document.getElementById("count");
 let cat = "all";
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function rtlCell(d){
+  const L = LINKS[d.n] || {};
+  const p = L.path ? `<a href="${L.path}" target="_blank" rel="noopener"><code>${esc(d.p)}</code></a>` : `<code>${esc(d.p)}</code>`;
+  const r = L.repo ? `<a href="${L.repo}" target="_blank" rel="noopener">${esc(d.r)}</a>` : esc(d.r);
+  return `${p}<span class="repo">${r}</span>`;
+}
 
 function render(){
   const kw = q.value.trim().toLowerCase();
@@ -300,7 +500,7 @@ function render(){
       <td><span class="venue">${esc(d.v)}</span></td>
       <td><span class="lang">${esc(d.l)}</span></td>
       <td><span class="tape ${d.t}"><span class="dot"></span>${TAPE[d.t][0]}</span><span class="tape-note">${esc(d.tn)}</span></td>
-      <td><code>${esc(d.p)}</code><span class="repo">${esc(d.r)}</span></td>
+      <td>${rtlCell(d)}</td>
     </tr>`).join("") : `<tr><td colspan="6" class="empty">没有匹配的条目，换个关键词试试。</td></tr>`;
   countEl.textContent = `显示 ${rows.length} / ${DATA.length}`;
 }

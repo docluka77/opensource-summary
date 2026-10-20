@@ -72,7 +72,7 @@
   <div class="wrap">
     <p class="eyebrow">Enterprise Open-Source Silicon · 2026</p>
     <h1>企业开源芯片图谱</h1>
-    <p class="sub">49 家企业，按“是否开源可综合的核心 RTL”分三档；区分 L2 核心 RTL / L3 硬件周边 / L4 软件与文档，避免把“开源 SDK”当成“开源芯片”。<a href="open-source-silicon-2026.html" style="color:var(--accent);text-decoration:none;font-weight:600">　返回 43 个开源设计清单 →</a></p>
+    <p class="sub">49 家企业，按“是否开源可综合的核心 RTL”分三档；区分 L2 核心 RTL / L3 硬件周边 / L4 软件与文档，避免把“开源 SDK”当成“开源芯片”。<a href="open-source-silicon-2026.html" style="color:var(--accent);text-decoration:none;font-weight:600">　返回 46 个开源设计清单 →</a></p>
     <div class="answer">
       <b>先回答那个问题：</b>不是“都没有开源”。准确地说——<b>GPU/CPU/SoC 的核心 RTL，大厂几乎都不开；但企业开源 RTL 的名单比想象的长</b>：NVIDIA NVDLA、平头哥 OpenC910/C906、芯来 E203、Google OpenTitan/Open Se Cura、Microsoft Caliptra、IBM A2O、Oracle OpenSPARC、WDC VeeR、SiFive Rocket、lowRISC Ibex、OpenHW CVA6 都是可综合的真 RTL。高通、博通、AMD、Intel、Arm 主要停在硬件周边/软件层。
     </div>
@@ -147,7 +147,7 @@ const DATA = [
   {co:"芯来科技 Nuclei", reg:"中国", st:"g", lv:"L2", open:"E203（蜂鸟）RV32IMC", repo:"riscv-mcu/e203_hbirdv2 → rtl/", note:"Apache-2.0；商用 N100/N200/N300 不开源"},
   {co:"Google", reg:"美国", st:"g", lv:"L2", open:"OpenTitan（安全 SoC）、Open Se Cura（安全 ML SoC）", repo:"lowrisc/opentitan → hw/；opensecura.googlesource.com → hw/", note:"OpenTitan 2023-11 投片、2024-02 验证硅、量产；TPU 闭源"},
   {co:"Microsoft", reg:"美国", st:"g", lv:"L2", open:"Caliptra（数据中心 RoT）", repo:"chipsalliance/caliptra-rtl → src/", note:"随多家 SoC 集成；Pluton 闭源"},
-  {co:"IBM", reg:"美国", st:"g", lv:"L2", open:"A2O / A2I（POWER）、Microwatt", repo:"OpenPOWERFoundation/a2o → rel/src/verilog/work", note:"A2O 未产品化；Microwatt 有 SKY130 社区流片"},
+  {co:"IBM", reg:"美国", st:"g", lv:"L2", open:"A2O / A2I（POWER）、Microwatt", repo:"OpenPOWERFoundation/a2o → rel/src/verilog/work", note:"A2O 未产品化；Microwatt 计划 SKY130 Open MPW 流片，公开进度未见更新"},
   {co:"Oracle / Sun", reg:"美国", st:"g", lv:"L2", open:"OpenSPARC T1 / T2", repo:"官方发布包 → design/", note:"UltraSPARC T1 90nm（2005）、T2 65nm（2007）已流片"},
   {co:"Western Digital", reg:"美国", st:"g", lv:"L2", open:"VeeR EH1 / EL2（RV32IMC）", repo:"chipsalliance/Cores-VeeR-EH1 → design/", note:"厂商称产品级；开源版无独立流片披露"},
   {co:"SiFive", reg:"美国", st:"g", lv:"L2", open:"Rocket Chip（共同开发）、sifive-blocks 外设 IP", repo:"chipsalliance/rocket-chip → src/main/scala/rocket/", note:"Rocket 多次流片；商用 U74/P670 闭源"},

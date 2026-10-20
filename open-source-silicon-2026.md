@@ -1,7 +1,7 @@
 # 开源数字芯片设计地图（2026 版）
 
-**范围**：数字芯片（ASIC）RTL 设计，优先加速器，其次 CPU；覆盖 GitHub/GitLab 等代码平台与 ISCA/MICRO/ASPLOS/HPCA/DAC/ICCAD/FPGA/ISSCC/JSSC/TCAD/TC 等顶会顶刊论文工作。
-**整理时间**：2026-10-20　**条目数**：43 个设计 + 49 家企业（企业维度见 §7）
+**范围**：数字芯片（ASIC）RTL 设计，优先加速器，其次 CPU；覆盖 GitHub/GitLab 等代码平台与 ISCA/MICRO/ASPLOS/HPCA/DAC/ICCAD/FPGA/ISSCC/JSSC/TCAD/TC 等顶会顶刊论文工作。  
+**整理时间**：2026-10-20　**条目数**：46 个设计 + 49 家企业（企业维度见 §7）
 
 ---
 
@@ -16,12 +16,12 @@
 
 **流片标记**
 
-| 标记 | 含义 |
-|---|---|
-| ✅ | 已流片，且有公开的投片/回片/点亮/量产证据（论文、官方博客、发布会） |
-| ◐ | 有物理实现（综合/布局布线）或间接流片证据，但该设计本身没有独立回片公开 |
-| ✗ | 未见任何公开流片记录（不代表不能流片） |
-| — | 不适用（生成器/工具链） |
+| 标记 | 含义                                   |
+| -- | ------------------------------------ |
+| ✅  | 已流片，且有公开的投片/回片/点亮/量产证据（论文、官方博客、发布会）  |
+| ◐  | 有物理实现（综合/布局布线）或间接流片证据，但该设计本身没有独立回片公开 |
+| ✗  | 未见任何公开流片记录（不代表不能流片）                  |
+| —  | 不适用（生成器/工具链）                         |
 
 > **流片是加分项，不是硬门槛。** 本清单有 16 项标注为"未见公开流片"（另有 1 项是可综合的 CGRA 生成器），仍然收录——其中 Ara、SIGMA、MAERI、Mempool 等都是所在方向事实上的参考实现。反过来，有流片也不等于可量产，"开源 RTL"与"可交付芯片"之间还差 DFT、memory compiler、UPF、时序收敛等一整套后端工作。
 
@@ -35,7 +35,7 @@
 4. **Transformer/LLM 加速器是开源洼地**：顶会工作（SpAtten/A3/ELSA/FACT）基本不开 RTL，开源可用的主要是通用 GEMM 引擎（RedMule）和可编程向量/多核平台（Spatz/Occamy）。
 5. **"开源 RTL"与"可量产"之间仍有距离**：DFT、memory compiler、UPF、时序收敛脚本大多缺失；选型时先看许可证与工具链锁定，再看 PPA 数字。
 
-**一个结构性观察**：43 项里只有约三分之一能对应到 ISCA/MICRO/ASPLOS/HPCA/DAC/ISSCC/TVLSI/TCAD/TC 的正式论文，其余是技术报告、工业开源或社区项目。顶会论文的 RTL 开源率仍然偏低（加速器尤其明显），所以"能找到代码"和"能找到论文"经常对不上——本清单把两者都标出来，方便判断一项工作的可信度。
+**一个结构性观察**：46 项里只有约三分之一能对应到 ISCA/MICRO/ASPLOS/HPCA/DAC/ISSCC/TVLSI/TCAD/TC 的正式论文，其余是技术报告、工业开源或社区项目。顶会论文的 RTL 开源率仍然偏低（加速器尤其明显），所以"能找到代码"和"能找到论文"经常对不上——本清单把两者都标出来，方便判断一项工作的可信度。
 
 ---
 
@@ -43,17 +43,17 @@
 
 ### 1.1 通用 DNN / GEMM 加速器与生成器
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **Gemmini** | systolic array DNN 加速器生成器，RoCC 接入 Rocket/BOOM | DAC 2021（UC Berkeley，最佳论文） | Chisel→Verilog | ✅ 论文明确"生成的加速器已被制造" | `src/main/scala/gemmini/`（`ucb-bar/gemmini`；Chipyard 中为 `generators/gemmini`） |
-| **NVDLA** | 工业级可配置 DNN 推理 IP（Small/Full 两档） | NVIDIA 开源项目，无顶会论文 | Verilog | ◐ NVIDIA DLA 已产品化；开源 `nvdlav1` 无独立流片披露 | `vmod/`（`nvdla/hw`，分支 `nvdlav1`）；`cmod/` 为 C 模型 |
-| **VTA** | 带 TVM 编译栈的 DNN 加速器 | arXiv:1807.04188（2018） | Verilog + Chisel/Scala（HLS 流） | ✗ 面向 FPGA | `hardware/`（`apache/tvm-vta`） |
-| **MAERI** | 可重构互连 DNN 加速器（灵活数据流映射） | ASPLOS 2018（Georgia Tech） | Bluespec SystemVerilog | ✗ | `src/` + 根目录 `AcceleratorConfig.bsv`（`maeri-project/MAERI_bsv`） |
-| **SIGMA** | 稀疏/不规则 GEMM，面向 DNN 训练 | HPCA 2020（最佳论文，Georgia Tech + Intel） | Verilog / SystemVerilog | ✗（论文为 28nm 综合/布局评估） | `vmod/`（Flex-DPE）、`gen_vmod/`、`tb/`（`gt-synergy-lab/SIGMA`） |
-| **DNNWeaver** | DNN→FPGA 加速器生成器（Verilog 模板） | MICRO 2016（Georgia Tech/UCSD） | Verilog 模板 + Python 编译器 | ✗（FPGA） | `fpga/`（生成流程与模板）、`designs/`（`dnnweaver` 镜像仓库） |
-| **Spatial** | 空间加速器 DSL 与编译器，输出 Verilog | PLDI 2018（Stanford） | Scala DSL→Verilog | ✗ | `src/`（编译器）、`fringe/`（硬件 fringe 库）（`stanford-ppl/spatial`） |
-| **OpenTPU** | Google TPU 的行为级复现（教学） | UCSB ArchLab 技术报告/仓库 | PyRTL（Python→Verilog） | ✗ | 根目录 `*.py`（`runtpu.py`、`sim.py`、`config.py`）；`old/` 为旧版（`UCSBarchLab/OpenTPU`） |
-| **RedMule** | FP16/FP8 GEMM 引擎，面向 TinyML 训练与 transformer 线性层 | FGCS 2023（ETH/PULP） | SystemVerilog | ✗（22nm 实现评估） | `rtl/`（`rtl/redmule_pkg.sv` 为参数入口）（`pulp-platform/redmule`） |
+| 名称            | 定位                                             | 论文 / 来源                              | 语言                            | 流片                                     | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Gemmini**   | systolic array DNN 加速器生成器，RoCC 接入 Rocket/BOOM  | DAC 2021（UC Berkeley，最佳论文）           | Chisel→Verilog                | ✅ 论文明确"生成的加速器已被制造"                     | `src/main/scala/gemmini/`（`ucb-bar/gemmini`；Chipyard 中为 `generators/gemmini`）| [仓库](https://github.com/ucb-bar/gemmini) · [RTL](https://github.com/ucb-bar/gemmini/tree/master/src/main/scala/gemmini) |
+| **NVDLA**     | 工业级可配置 DNN 推理 IP（Small/Full 两档）                | NVIDIA 开源项目，无顶会论文                    | Verilog                       | ◐ NVIDIA DLA 已产品化；开源 `nvdlav1` 无独立流片披露 | `vmod/`（`nvdla/hw`，分支 `nvdlav1`）；`cmod/` 为 C 模型| [仓库](https://github.com/nvdla/hw) · [RTL](https://github.com/nvdla/hw/tree/nvdlav1/vmod) |
+| **VTA**       | 带 TVM 编译栈的 DNN 加速器                             | arXiv:1807.04188（2018）               | Verilog + Chisel/Scala（HLS 流） | ✗ 面向 FPGA                              | `hardware/`（`apache/tvm-vta`）| [仓库](https://github.com/apache/tvm-vta) · [RTL](https://github.com/apache/tvm-vta/tree/main/hardware) |
+| **MAERI**     | 可重构互连 DNN 加速器（灵活数据流映射）                         | ASPLOS 2018（Georgia Tech）            | Bluespec SystemVerilog        | ✗                                      | `src/` + 根目录 `AcceleratorConfig.bsv`（`maeri-project/MAERI_bsv`）| [仓库](https://github.com/maeri-project/MAERI_bsv) · [RTL](https://github.com/maeri-project/MAERI_bsv/tree/master/src) |
+| **SIGMA**     | 稀疏/不规则 GEMM，面向 DNN 训练                          | HPCA 2020（最佳论文，Georgia Tech + Intel） | Verilog / SystemVerilog       | ✗（论文为 28nm 综合/布局评估）                    | `vmod/`（Flex-DPE）、`gen_vmod/`、`tb/`（`gt-synergy-lab/SIGMA`）| [仓库](https://github.com/gt-synergy-lab/SIGMA) · [RTL](https://github.com/gt-synergy-lab/SIGMA/tree/master/vmod) |
+| **DNNWeaver** | DNN→FPGA 加速器生成器（Verilog 模板）                    | MICRO 2016（Georgia Tech/UCSD）        | Verilog 模板 + Python 编译器       | ✗（FPGA）                                | `fpga/`（生成流程与模板）、`designs/`（`dnnweaver` 镜像仓库）| [仓库](https://bitbucket.org/hsharma35/dnnweaver.public) · [RTL](https://bitbucket.org/hsharma35/dnnweaver.public/src/master/fpga/) |
+| **Spatial**   | 空间加速器 DSL 与编译器，输出 Verilog                      | PLDI 2018（Stanford）                  | Scala DSL→Verilog             | ✗                                      | `src/`（编译器）、`fringe/`（硬件 fringe 库）（`stanford-ppl/spatial`）| [仓库](https://github.com/stanford-ppl/spatial) · [RTL](https://github.com/stanford-ppl/spatial/tree/master/src) |
+| **OpenTPU**   | Google TPU 的行为级复现（教学）                          | UCSB ArchLab 技术报告/仓库                 | PyRTL（Python→Verilog）         | ✗                                      | 根目录 `*.py`（`runtpu.py`、`sim.py`、`config.py`）；`old/` 为旧版（`UCSBarchLab/OpenTPU`）| [仓库](https://github.com/UCSBarchLab/OpenTPU) · [RTL](https://github.com/UCSBarchLab/OpenTPU) |
+| **RedMule**   | FP16/FP8 GEMM 引擎，面向 TinyML 训练与 transformer 线性层 | FGCS 2023（ETH/PULP）                  | SystemVerilog                 | ✗（22nm 实现评估）                           | `rtl/`（`rtl/redmule_pkg.sv` 为参数入口）（`pulp-platform/redmule`）| [仓库](https://github.com/pulp-platform/redmule) · [RTL](https://github.com/pulp-platform/redmule/tree/devel/rtl) |
 
 **点评**
 
@@ -79,13 +79,13 @@
 
 ### 1.3 RISC-V 向量 / 松耦合加速器
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **Ara** | RVV 向量处理器（Ariane 标量核 + 可扩展 lane 向量单元） | IEEE TVLSI 2020（ETH Zurich/PULP） | SystemVerilog | ✗（22FDX 综合/布局 >1GHz，无回片公开） | `hardware/`（`pulp-platform/ara`） |
-| **Spatz** | 512-bit VLEN 紧凑 RVV 协处理器，Snitch 的向量单元 | IEEE TCAD 2025（ETH/PULP） | SystemVerilog | ✅ 随 Occamy 12nm 流片 | `hw/`（`pulp-platform/spatz`） |
-| **Snitch** | 小型标量核，作为紧耦合加速器宿主 | IEEE TC 2021（ETH/PULP） | SystemVerilog | ✅ 随 Occamy 等系统 12nm 流片 | `hw/`（`pulp-platform/snitch`，仓库已归档） |
-| **Vicuna** | RVV Zve32x 向量协处理器，面向时序可预测（WCET） | ECRTS 2021（TU Wien） | SystemVerilog | ✗（FPGA） | `rtl/`（`vproc/vicuna`） |
-| **Hwacha** | RoCC 向量协处理器，RVV 之前的探索 | UC Berkeley 技术报告 2015 | Chisel | ✗ | `src/main/scala/hwacha/`（`ucb-bar/hwacha`，已归档） |
+| 名称         | 定位                                    | 论文 / 来源                          | 语言            | 流片                         | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Ara**    | RVV 向量处理器（Ariane 标量核 + 可扩展 lane 向量单元） | IEEE TVLSI 2020（ETH Zurich/PULP） | SystemVerilog | ✗（22FDX 综合/布局 >1GHz，无回片公开） | `hardware/`（`pulp-platform/ara`）| [仓库](https://github.com/pulp-platform/ara) · [RTL](https://github.com/pulp-platform/ara/tree/main/hardware) |
+| **Spatz**  | 512-bit VLEN 紧凑 RVV 协处理器，Snitch 的向量单元 | IEEE TCAD 2025（ETH/PULP）         | SystemVerilog | ✅ 随 Occamy 12nm 流片         | `hw/`（`pulp-platform/spatz`）| [仓库](https://github.com/pulp-platform/spatz) · [RTL](https://github.com/pulp-platform/spatz/tree/main/hw) |
+| **Snitch** | 小型标量核，作为紧耦合加速器宿主                      | IEEE TC 2021（ETH/PULP）           | SystemVerilog | ✅ 随 Occamy 等系统 12nm 流片     | `hw/`（`pulp-platform/snitch`，仓库已归档）| [仓库](https://github.com/pulp-platform/snitch) · [RTL](https://github.com/pulp-platform/snitch/tree/master/hw) |
+| **Vicuna** | RVV Zve32x 向量协处理器，面向时序可预测（WCET）       | ECRTS 2021（TU Wien）              | SystemVerilog | ✗（FPGA）                    | `rtl/`（`vproc/vicuna`）| [仓库](https://github.com/vproc/vicuna) · [RTL](https://github.com/vproc/vicuna/tree/main/rtl) |
+| **Hwacha** | RoCC 向量协处理器，RVV 之前的探索                 | UC Berkeley 技术报告 2015            | Chisel        | ✗                          | `src/main/scala/hwacha/`（`ucb-bar/hwacha`，已归档）| [仓库](https://github.com/ucb-bar/hwacha) · [RTL](https://github.com/ucb-bar/hwacha/tree/master/src/main/scala) |
 
 **点评**
 
@@ -96,10 +96,10 @@
 
 ### 1.4 多核 / 众核加速系统
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **Occamy** | 双 chiplet、432 核 RV32 + Spatz，面向稠密/稀疏 FP8–FP64 计算 | ISSCC 2024；arXiv:2501.07330 | SystemVerilog | ✅ 12nm FinFET 计算 chiplet + 65nm 无源 interposer | `hw/`（`pulp-platform/occamy`） |
-| **Mempool** | 256 核共享 L1 众核集群，分层蝶形互连 | IEEE TC 2023（ETH/PULP） | SystemVerilog | ◐ 22nm FDX 全流程 P&R（600MHz、12.8mm²），未见回片 | `hardware/`（`pulp-platform/mempool`） |
+| 名称          | 定位                                               | 论文 / 来源                     | 语言            | 流片                                            | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Occamy**  | 双 chiplet、432 核 RV32 + Spatz，面向稠密/稀疏 FP8–FP64 计算 | ISSCC 2024；arXiv:2501.07330 | SystemVerilog | ✅ 12nm FinFET 计算 chiplet + 65nm 无源 interposer | `hw/`（`pulp-platform/occamy`）| [仓库](https://github.com/pulp-platform/occamy) · [RTL](https://github.com/pulp-platform/occamy/tree/main/hw) |
+| **Mempool** | 256 核共享 L1 众核集群，分层蝶形互连                           | IEEE TC 2023（ETH/PULP）      | SystemVerilog | ◐ 22nm FDX 全流程 P\&R（600MHz、12.8mm²），未见回片      | `hardware/`（`pulp-platform/mempool`）| [仓库](https://github.com/pulp-platform/mempool) · [RTL](https://github.com/pulp-platform/mempool/tree/main/hardware) |
 
 **点评**
 
@@ -108,9 +108,9 @@
 
 ### 1.5 CGRA / 可重构阵列
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **CGRA-ME 2.0** | CGRA 架构描述→映射→Verilog 生成的端到端框架 | ASAP 2017；DATE 2024（University of Toronto） | C++ 工具链→Verilog | —（生成器；可综合做 PPA） | 官方源码包 `src/`（`src/core`、`src/modules`、`adl_0/adl_1`），输出 Verilog；`cgra-me.ece.utoronto.ca` |
+| 名称              | 定位                            | 论文 / 来源                                    | 语言              | 流片              | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **CGRA-ME 2.0** | CGRA 架构描述→映射→Verilog 生成的端到端框架 | ASAP 2017；DATE 2024（University of Toronto） | C++ 工具链→Verilog | —（生成器；可综合做 PPA） | 官方源码包 `src/`（`src/core`、`src/modules`、`adl_0/adl_1`），输出 Verilog；`cgra-me.ece.utoronto.ca`| [仓库](https://cgra-me.ece.utoronto.ca/) · [RTL](https://cgra-me.ece.utoronto.ca/) |
 
 **点评**
 
@@ -119,10 +119,10 @@
 
 ### 1.6 安全 / 密码 SoC（含加速器）
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **OpenTitan** | 开源硅根信任（RoT）SoC：Ibex 双锁步 + AES/HMAC/KMAC/OTBN | lowRISC（工业级开源项目，无顶会论文） | SystemVerilog | ✅ Earl Grey：2023-11 投片，2024-02 验证硅，Chromebook 量产 | `hw/`（`hw/ip/` 各 IP、`hw/top_earlgrey/`）（`lowrisc/opentitan`） |
-| **Caliptra** | 数据中心 RoT：密码引擎 + 测量/ attestation | OCP / CHIPS Alliance（2.0 规范） | SystemVerilog | ◐ 随多家 SoC 厂商集成，逐款流片未公开 | `src/integration/`（顶层）、`src/riscv_core/veer_el2/`（`chipsalliance/caliptra-rtl`） |
+| 名称            | 定位                                           | 论文 / 来源                      | 语言            | 流片                                               | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **OpenTitan** | 开源硅根信任（RoT）SoC：Ibex 双锁步 + AES/HMAC/KMAC/OTBN | lowRISC（工业级开源项目，无顶会论文）       | SystemVerilog | ✅ Earl Grey：2023-11 投片，2024-02 验证硅，Chromebook 量产 | `hw/`（`hw/ip/` 各 IP、`hw/top_earlgrey/`）（`lowrisc/opentitan`）| [仓库](https://github.com/lowrisc/opentitan) · [RTL](https://github.com/lowrisc/opentitan/tree/master/hw) |
+| **Caliptra**  | 数据中心 RoT：密码引擎 + 测量/ attestation              | OCP / CHIPS Alliance（2.0 规范） | SystemVerilog | ◐ 随多家 SoC 厂商集成，逐款流片未公开                           | `src/integration/`（顶层）、`src/riscv_core/veer_el2/`（`chipsalliance/caliptra-rtl`）| [仓库](https://github.com/chipsalliance/caliptra-rtl) · [RTL](https://github.com/chipsalliance/caliptra-rtl/tree/main/src) |
 
 **点评**
 
@@ -135,14 +135,14 @@
 
 ### 2.1 高性能 / 应用级
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **XiangShan（香山）** | 高性能乱序 RV64GCBK，目标 ARM A76 级 | MICRO 2022；IEEE Micro Top Pick 2023 | Chisel | ✅ 雁栖湖 28nm/1.3GHz（2021-07 投片，2022-01 回片）；南湖 14nm/2GHz（2023-11 投片） | `src/main/scala/xiangshan/`（`OpenXiangShan/XiangShan`，默认分支 `kunminghu-v3`） |
-| **BOOM / SonicBOOM** | 乱序 RV64GC，教学与研究并重 | UC Berkeley 博士论文 2018；SonicBOOM CARRV 2020 | Chisel | ✅ BOOM v2 于 TSMC 28nm HPM 流片（2 人 4 个月） | `src/main/scala/`（`exu/`、`lsu/`、`ifu/`）（`riscv-boom/riscv-boom`） |
-| **Rocket Chip** | 顺序 RV64GC 核 + SoC 生成器，RISC-V 生态基石 | UC Berkeley 技术报告 2016 | Chisel | ✅ 多次流片（SiFive FE310/HiFive 系列等） | `src/main/scala/rocket/`（`chipsalliance/rocket-chip`） |
-| **OpenC910** | 乱序 RV64 应用级核（玄铁 C910 量产 IP 开源版） | 阿里平头哥 2021 云栖大会开源（无顶会论文） | Verilog | ✅ C910 12nm 量产（16 核 2.5GHz 版本）；玄铁系列出货 25 亿+ | `C910_RTL_FACTORY/`（`T-Head-Semi/openc910`） |
-| **BlackParrot** | Linux-capable 多核 RV64GC，模块化 FE/BE/ME | IEEE Micro 2020（Boston University） | SystemVerilog | ✅ 12nm 四核（2019-07）、12nm 双核加速器宿主（2020-07）、28nm 异构双核（2022-08/2025-01） | `bp_fe/`、`bp_be/`、`bp_me/`、`bp_top/`、`bp_common/`（`black-parrot/black-parrot`） |
-| **CVA6（Ariane）** | 应用级顺序 RV64GC，Linux 可跑 | ETH Zurich/PULP；OpenHW Group 维护 | SystemVerilog | ✅ Ariane 22nm FDX（1.7GHz 级）；CVA6 多版本 | `core/`（核心）、`corev_apu/`（SoC 封装）（`openhwgroup/cva6`） |
+| 名称                   | 定位                                   | 论文 / 来源                                    | 语言            | 流片                                                                  | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **XiangShan（香山）**    | 高性能乱序 RV64GCBK，目标 ARM A76 级          | MICRO 2022；IEEE Micro Top Pick 2023        | Chisel        | ✅ 雁栖湖 28nm/1.3GHz（2021-07 投片，2022-01 回片）；南湖 14nm/2GHz（2023-11 投片）   | `src/main/scala/xiangshan/`（`OpenXiangShan/XiangShan`，默认分支 `kunminghu-v3`）| [仓库](https://github.com/OpenXiangShan/XiangShan) · [RTL](https://github.com/OpenXiangShan/XiangShan/tree/kunminghu-v3/src/main/scala/xiangshan) |
+| **BOOM / SonicBOOM** | 乱序 RV64GC，教学与研究并重                    | UC Berkeley 博士论文 2018；SonicBOOM CARRV 2020 | Chisel        | ✅ BOOM v2 于 TSMC 28nm HPM 流片（2 人 4 个月）                              | `src/main/scala/`（`exu/`、`lsu/`、`ifu/`）（`riscv-boom/riscv-boom`）| [仓库](https://github.com/riscv-boom/riscv-boom) · [RTL](https://github.com/riscv-boom/riscv-boom/tree/master/src/main/scala) |
+| **Rocket Chip**      | 顺序 RV64GC 核 + SoC 生成器，RISC-V 生态基石    | UC Berkeley 技术报告 2016                      | Chisel        | ✅ 多次流片（SiFive FE310/HiFive 系列等）                                     | `src/main/scala/rocket/`（`chipsalliance/rocket-chip`）| [仓库](https://github.com/chipsalliance/rocket-chip) · [RTL](https://github.com/chipsalliance/rocket-chip/tree/master/src/main/scala/rocket) |
+| **OpenC910**         | 乱序 RV64 应用级核（玄铁 C910 量产 IP 开源版）      | 阿里平头哥 2021 云栖大会开源（无顶会论文）                   | Verilog       | ✅ C910 12nm 量产（16 核 2.5GHz 版本）；玄铁系列出货 25 亿+                         | `C910_RTL_FACTORY/`（`T-Head-Semi/openc910`）| [仓库](https://github.com/T-Head-Semi/openc910) · [RTL](https://github.com/T-Head-Semi/openc910/tree/main/C910_RTL_FACTORY/gen_rtl) |
+| **BlackParrot**      | Linux-capable 多核 RV64GC，模块化 FE/BE/ME | IEEE Micro 2020（Boston University）         | SystemVerilog | ✅ 12nm 四核（2019-07）、12nm 双核加速器宿主（2020-07）、28nm 异构双核（2022-08/2025-01） | `bp_fe/`、`bp_be/`、`bp_me/`、`bp_top/`、`bp_common/`（`black-parrot/black-parrot`）| [仓库](https://github.com/black-parrot/black-parrot) · [RTL](https://github.com/black-parrot/black-parrot/tree/master/bp_be) |
+| **CVA6（Ariane）**     | 应用级顺序 RV64GC，Linux 可跑                | ETH Zurich/PULP；OpenHW Group 维护            | SystemVerilog | ✅ Ariane 22nm FDX（1.7GHz 级）；CVA6 多版本                                | `core/`（核心）、`corev_apu/`（SoC 封装）（`openhwgroup/cva6`）| [仓库](https://github.com/openhwgroup/cva6) · [RTL](https://github.com/openhwgroup/cva6/tree/master/core) |
 
 **点评**
 
@@ -152,18 +152,21 @@
 
 ### 2.2 嵌入式 / MCU 级
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **Ibex** | 嵌入式 RV32IMC，2/3 级流水，安全特性（ePMP） | lowRISC（OpenTitan 的 CPU） | SystemVerilog | ✅ 作为 OpenTitan Earl Grey 双锁步核流片 | `rtl/`（`lowRISC/ibex`） |
-| **E203（蜂鸟）** | 超低功耗 RV32IMC，AXI/AHB | 芯来科技（Nuclei）开源 | Verilog | ✗ 公开记录未见（FPGA 为主） | `rtl/`（`riscv-mcu/e203_hbirdv2`） |
-| **VexRiscv** | 可配置 RV32/RV64，插件式流水线 | SpinalHDL 社区 | SpinalHDL→Verilog | ◐ 多款第三方 SoC/ASIC 采用，官方未统一披露 | `src/main/scala/vexriscv/`（`SpinalHDL/VexRiscv`） |
-| **NaxRiscv** | 乱序 RV32/RV64，LiteX 友好 | SpinalHDL 社区 | SpinalHDL→Verilog | ✗（FPGA/LiteX 为主） | `src/main/scala/naxriscv/`（`SpinalHDL/NaxRiscv`） |
-| **SERV** | 位串行 RV32I，极小面积 | Olof Kindgren | Verilog | ✅ SKY130 OpenMPW 等开源流片 | `rtl/`（`olofk/serv`） |
-| **PicoRV32** | 面积优化 RV32IMC | Claire Wolf / YosysHQ | Verilog | ✅ 大量开源流片（PicoSoC 180nm、Tiny Tapeout 等） | 根目录 `picorv32.v`（单文件）（`YosysHQ/picorv32`） |
-| **NEORV32** | MCU 级 RV32，外设齐全 | Stephan Nolting | VHDL | ✗（FPGA） | `rtl/core/`（`stnolting/neorv32`） |
-| **SCR1** | MCU 级 RV32I/E，AXI/AHB | Syntacore | SystemVerilog | ✅ 厂商明确 "silicon-proven (including full-wafer production)" | `src/core/`、`src/top/`（`syntacore/scr1`） |
-| **VeeR EH1** | 嵌入式 RV32IMC，双线程 | Western Digital / CHIPS Alliance | Verilog | ◐ 厂商称已产品化验证；开源版无独立流片披露 | `design/`（`ifu/`、`exu/`、`lsu/`、`dec/`）（`chipsalliance/Cores-VeeR-EH1`） |
-| **Shakti C-Class** | 嵌入式/应用级 RV64，印度国家处理器计划 | IIT Madras | Bluespec SystemVerilog | ✅ RISECREEK 22nm Intel FFL（2018-07，350MHz）；RIMO 180nm SCL | GitLab `shaktiproject/cores` 的 `c-class/`（BSV 源码） |
+| 名称                 | 定位                             | 论文 / 来源                          | 语言                     | 流片                                                        | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Ibex**           | 嵌入式 RV32IMC，2/3 级流水，安全特性（ePMP） | lowRISC（OpenTitan 的 CPU）         | SystemVerilog          | ✅ 作为 OpenTitan Earl Grey 双锁步核流片                           | `rtl/`（`lowRISC/ibex`）| [仓库](https://github.com/lowRISC/ibex) · [RTL](https://github.com/lowRISC/ibex/tree/master/rtl) |
+| **CV32E40P（RI5CY）** | 嵌入式 RV32IMFCXpulp，4 级顺序，PULP 扩展 | OpenHW Group（源自 PULP RI5CY）；TVLSI 2017 | SystemVerilog | ✅ RI5CY 已在 SMIC130/UMC65/TSMC55LP/TSMC40LP/GF22FDX 流片（如 Mr. Wolf） | `rtl/`（`openhwgroup/cv32e40p`）| [仓库](https://github.com/openhwgroup/cv32e40p) · [RTL](https://github.com/openhwgroup/cv32e40p/tree/master/rtl) |
+| **E203（蜂鸟）**       | 超低功耗 RV32IMC，AXI/AHB           | 芯来科技（Nuclei）开源                   | Verilog                | ✗ 公开记录未见（FPGA 为主）                                         | `rtl/`（`riscv-mcu/e203_hbirdv2`）| [仓库](https://github.com/riscv-mcu/e203_hbirdv2) · [RTL](https://github.com/riscv-mcu/e203_hbirdv2/tree/master/rtl) |
+| **C906（玄铁）** | 嵌入式/应用级 RV64，5 级顺序（C910 同代小核） | 平头哥 2021 开源（Apache-2.0） | Verilog | ✅ 用于全志 D1 等量产 SoC | `C906_RTL_FACTORY/gen_rtl/`（`XUANTIE-RV/openc906`）| [仓库](https://github.com/XUANTIE-RV/openc906) · [RTL](https://github.com/XUANTIE-RV/openc906/tree/main/C906_RTL_FACTORY/gen_rtl) |
+| **VexRiscv**       | 可配置 RV32/RV64，插件式流水线           | SpinalHDL 社区                     | SpinalHDL→Verilog      | ◐ 多款第三方 SoC/ASIC 采用，官方未统一披露                               | `src/main/scala/vexriscv/`（`SpinalHDL/VexRiscv`）| [仓库](https://github.com/SpinalHDL/VexRiscv) · [RTL](https://github.com/SpinalHDL/VexRiscv/tree/master/src/main/scala/vexriscv) |
+| **NaxRiscv**       | 乱序 RV32/RV64，LiteX 友好          | SpinalHDL 社区                     | SpinalHDL→Verilog      | ✗（FPGA/LiteX 为主）                                          | `src/main/scala/naxriscv/`（`SpinalHDL/NaxRiscv`）| [仓库](https://github.com/SpinalHDL/NaxRiscv) · [RTL](https://github.com/SpinalHDL/NaxRiscv/tree/main/src/main/scala/naxriscv) |
+| **SERV**           | 位串行 RV32I，极小面积                 | Olof Kindgren                    | Verilog                | ✅ SKY130 OpenMPW 等开源流片                                    | `rtl/`（`olofk/serv`）| [仓库](https://github.com/olofk/serv) · [RTL](https://github.com/olofk/serv/tree/main/rtl) |
+| **PicoRV32**       | 面积优化 RV32IMC                   | Claire Wolf / YosysHQ            | Verilog                | ✅ 大量开源流片（PicoSoC 180nm、Tiny Tapeout 等）                    | 根目录 `picorv32.v`（单文件）（`YosysHQ/picorv32`）| [仓库](https://github.com/YosysHQ/picorv32) · [RTL](https://github.com/YosysHQ/picorv32/blob/main/picorv32.v) |
+| **NEORV32**        | MCU 级 RV32，外设齐全                | Stephan Nolting                  | VHDL                   | ✗（FPGA）                                                   | `rtl/core/`（`stnolting/neorv32`）| [仓库](https://github.com/stnolting/neorv32) · [RTL](https://github.com/stnolting/neorv32/tree/main/rtl/core) |
+| **SCR1**           | MCU 级 RV32I/E，AXI/AHB          | Syntacore                        | SystemVerilog          | ✅ 厂商明确 "silicon-proven (including full-wafer production)" | `src/core/`、`src/top/`（`syntacore/scr1`）| [仓库](https://github.com/syntacore/scr1) · [RTL](https://github.com/syntacore/scr1/tree/master/src/core) |
+| **VeeR EH1**       | 嵌入式 RV32IMC，双线程                | Western Digital / CHIPS Alliance | Verilog                | ◐ 厂商称已产品化验证；开源版无独立流片披露                                    | `design/`（`ifu/`、`exu/`、`lsu/`、`dec/`）（`chipsalliance/Cores-VeeR-EH1`）| [仓库](https://github.com/chipsalliance/Cores-VeeR-EH1) · [RTL](https://github.com/chipsalliance/Cores-VeeR-EH1/tree/main/design) |
+| **Shakti C-Class** | 嵌入式/应用级 RV64，印度国家处理器计划         | IIT Madras                       | Bluespec SystemVerilog | ✅ RISECREEK 22nm Intel FFL（2018-07，350MHz）；RIMO 180nm SCL | GitLab `shaktiproject/cores` 的 `c-class/`（BSV 源码）| [仓库](https://gitlab.com/shaktiproject/cores) · [RTL](https://gitlab.com/shaktiproject/cores/-/tree/master/c-class) |
+
 
 **点评**
 
@@ -173,11 +176,12 @@
 
 ### 2.3 多核 / 众核 / 教学 SoC
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **OpenPiton** | 众核框架（SPARC v9，可替换为 RISC-V 核） | ASPLOS 2016（Princeton） | Verilog | ✅ Piton 25 核 32nm SOI、1GHz | `piton/design/*/rtl/`（`PrincetonUniversity/openpiton`） |
-| **OpenSPARC T1** | 8 核 32 线程 SPARC v9，工业级开源鼻祖 | Sun Microsystems 2006 开源（Oracle 维护） | Verilog | ✅ UltraSPARC T1 90nm（2005） | 官方发布包 `design/`（无官方 GitHub 主仓） |
-| **NutShell（果壳）** | 教学/研究 RV64GC SoC，双发射顺序 | 一生一芯（RISC-V Summit 2020 报告） | Chisel | ✅ 中芯国际 110nm（2019-12 投片，跑 Linux/UCAS-Core） | `src/`（`OSCPU/NutShell`） |
+| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **OpenPiton** | 众核框架（SPARC v9，可替换为 RISC-V 核） | ASPLOS 2016（Princeton） | Verilog | ✅ Piton 25 核 32nm SOI、1GHz | `piton/design/*/rtl/`（`PrincetonUniversity/openpiton`）| [仓库](https://github.com/PrincetonUniversity/openpiton) · [RTL](https://github.com/PrincetonUniversity/openpiton/tree/openpiton/piton/design) |
+| **Celerity** | 16nm 511 核 RISC-V 分层加速器 SoC（5 Rocket + 496 manycore + 10 低功耗核 + BNN） | IEEE Micro 2018（UCSD/Michigan/Cornell） | Chisel/Verilog | ✅ TSMC 16nm FFC，385M 晶体管，已流片 | `opencelerity.org` 源码包；众核 `v/`（`bespoke-silicon-group/bsg_manycore`）| [仓库](https://opencelerity.org/) · [RTL](https://github.com/bespoke-silicon-group/bsg_manycore/tree/master/v) |
+| **OpenSPARC T1** | 8 核 32 线程 SPARC v9，工业级开源鼻祖 | Sun Microsystems 2006 开源（Oracle 维护） | Verilog | ✅ UltraSPARC T1 90nm（2005） | 官方发布包 `design/`（无官方 GitHub 主仓）| [仓库](https://www.oracle.com/servers/technologies/opensparc-t1-page.html) · [RTL](https://www.oracle.com/servers/technologies/opensparc-t1-page.html) |
+| **NutShell（果壳）** | 教学/研究 RV64GC SoC，双发射顺序 | 一生一芯（RISC-V Summit 2020 报告） | Chisel | ✅ 中芯国际 110nm（2019-12 投片，跑 Linux/UCAS-Core） | `src/`（`OSCPU/NutShell`）| [仓库](https://github.com/OSCPU/NutShell) · [RTL](https://github.com/OSCPU/NutShell/tree/master/src) |
 
 **点评**
 
@@ -186,11 +190,11 @@
 
 ### 2.4 GPU / GPGPU
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **Vortex** | RISC-V SIMT GPGPU，含 runtime/驱动/工具链 | Georgia Tech 开源项目（技术报告/工具链论文） | SystemVerilog | ✗（FPGA 与 28nm 综合流程） | `hw/`（`vortexgpgpu/vortex`） |
-| **Nyuzi** | GPGPU（教学/研究） | Jeff Bush | SystemVerilog / Verilog | ✗ | `rtl/`（`jbush001/NyuziProcessor`） |
-| **MIAOW** | GPGPU（AMD 开源 RTL） | ISCA 2015 | Verilog | ✗ | `src/`（`miaow-gpu/miaow`） |
+| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Vortex** | RISC-V SIMT GPGPU，含 runtime/驱动/工具链 | Georgia Tech 开源项目（技术报告/工具链论文） | SystemVerilog | ✗（FPGA 与 28nm 综合流程） | `hw/`（`vortexgpgpu/vortex`）| [仓库](https://github.com/vortexgpgpu/vortex) · [RTL](https://github.com/vortexgpgpu/vortex/tree/master/hw) |
+| **Nyuzi** | GPGPU（教学/研究） | Jeff Bush | SystemVerilog / Verilog | ✗ | `rtl/`（`jbush001/NyuziProcessor`）| [仓库](https://github.com/jbush001/NyuziProcessor) · [RTL](https://github.com/jbush001/NyuziProcessor/tree/master/rtl) |
+| **MIAOW** | GPGPU（AMD 开源 RTL） | ISCA 2015 | Verilog | ✗ | `src/verilog/`（`VerticalResearchGroup/miaow`）| [仓库](https://github.com/VerticalResearchGroup/miaow) · [RTL](https://github.com/VerticalResearchGroup/miaow/tree/master/src/verilog) |
 
 **点评**
 
@@ -199,10 +203,10 @@
 
 ### 2.5 其他经典 ISA
 
-| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库） |
-|---|---|---|---|---|---|
-| **LEON3** | SPARC V8 嵌入式核，航天/工业大量使用 | Cobham Gaisler GRLIB | VHDL | ✅ 多款航天/工业芯片（GR716 等） | `lib/gaisler/leon3/`（GRLIB 发布包） |
-| **mor1kx** | OpenRISC 1000 实现 | OpenCores | Verilog | ◐ 有 ORSoC 等商用流片，公开记录零散 | `rtl/`（`openrisc/mor1kx`） |
+| 名称 | 定位 | 论文 / 来源 | 语言 | 流片 | RTL 目录（仓库）| 链接 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **LEON3** | SPARC V8 嵌入式核，航天/工业大量使用 | Cobham Gaisler GRLIB | VHDL | ✅ 多款航天/工业芯片（GR716 等） | `lib/gaisler/leon3/`（GRLIB 发布包）| [仓库](https://www.gaisler.com/index.php/downloads/leongrlib) · [RTL](https://www.gaisler.com/index.php/downloads/leongrlib) |
+| **mor1kx** | OpenRISC 1000 实现 | OpenCores | Verilog | ◐ 有 ORSoC 等商用流片，公开记录零散 | `rtl/`（`openrisc/mor1kx`）| [仓库](https://github.com/openrisc/mor1kx) · [RTL](https://github.com/openrisc/mor1kx/tree/master/rtl) |
 
 **点评**
 
@@ -309,7 +313,7 @@
 | **芯来科技 Nuclei** | 中国 | E203（蜂鸟）RV32IMC | ✗ 公开记录未见（FPGA/教学为主） | `riscv-mcu/e203_hbirdv2` → `rtl/`；Apache-2.0；商用 N100/N200/N300 不开源 |
 | **Google** | 美国 | OpenTitan（与 lowRISC）、Open Se Cura（安全 ML SoC） | ✅ OpenTitan Earl Grey 2023-11 投片、2024-02 验证硅、量产；Open Se Cura 为参考设计 | `lowrisc/opentitan` → `hw/`；`opensecura.googlesource.com` → `hw/`；TPU 闭源 |
 | **Microsoft** | 美国 | Caliptra（数据中心 RoT） | ◐ 随多家 SoC 集成，逐款流片未公开 | `chipsalliance/caliptra-rtl` → `src/`；Pluton 闭源 |
-| **IBM** | 美国 | A2O / A2I（POWER，乱序/多线程）、Microwatt（顺序） | ◐ A2O 未产品化；Microwatt 有 SKY130 社区流片 | `OpenPOWERFoundation/a2o` → `rel/src/verilog/work`；`a2i`（VHDL）；`microwatt`（VHDL） |
+| **IBM** | 美国 | A2O / A2I（POWER，乱序/多线程）、Microwatt（顺序） | ◐ A2O 未产品化；Microwatt 计划 SKY130 Open MPW 流片，公开进度未见更新 | `OpenPOWERFoundation/a2o` → `rel/src/verilog/work`；`a2i`（VHDL）；`microwatt`（VHDL） |
 | **Oracle / Sun** | 美国 | OpenSPARC T1 / T2 | ✅ UltraSPARC T1 90nm（2005）、T2 65nm（2007） | 官方发布包 → `design/`（无官方 GitHub 主仓） |
 | **Western Digital** | 美国 | VeeR EH1 / EL2（RV32IMC） | ◐ 厂商称产品级；开源版无独立流片披露 | `chipsalliance/Cores-VeeR-EH1` → `design/`；`Cores-VeeR-EL2` |
 | **SiFive** | 美国 | Rocket Chip（共同开发）、sifive-blocks 外设 IP | ✅ Rocket 多次流片（FE310/HiFive） | `chipsalliance/rocket-chip` → `src/main/scala/rocket/`；`sifive/sifive-blocks`；商用 U74/P670 闭源 |

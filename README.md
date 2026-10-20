@@ -1,25 +1,44 @@
 # 开源数字芯片设计地图（2026）
 
-> 43 个可获取 RTL 的数字芯片设计 + 49 家芯片企业的开源盘点。加速器优先、CPU 其次；每条标注论文/仓库来源、实现语言、流片状态与 RTL 代码目录。
+> 46 个可获取 RTL 的数字芯片设计 + 49 家芯片企业的开源盘点。加速器优先、CPU 其次；每条标注论文/仓库来源、实现语言、流片状态与 RTL 代码目录，并提供仓库/RTL 直达链接。
 
 ## 快速入口
 
 | 文件 | 内容 |
 |---|---|
-| [`open-source-silicon-2026.html`](open-source-silicon-2026.html) | **设计清单（推荐）**：43 个设计，可搜索、按类别/流片状态筛选，支持导出 CSV |
+| [`open-source-silicon-2026.html`](open-source-silicon-2026.html) | **设计清单（推荐）**：46 个设计，可搜索、按类别/流片状态筛选，仓库与 RTL 路径可点击 |
 | [`enterprise-open-source-2026.html`](enterprise-open-source-2026.html) | **企业图谱（推荐）**：49 家企业，按“是否有核心 RTL 开源”分三档，可筛选 |
-| [`open-source-silicon-2026.md`](open-source-silicon-2026.md) | 完整报告：分类表、逐节点评、选型建议、检索方法、第 7 章企业维度 |
-| [`open-source-silicon-2026.csv`](open-source-silicon-2026.csv) | 43 行设计数据（UTF-8 BOM，Excel 可直接打开） |
+| [`open-source-silicon-2026.md`](open-source-silicon-2026.md) | 完整报告：分类表（含“链接”列）、逐节点评、选型建议、检索方法、第 7 章企业维度 |
+| [`open-source-silicon-2026.csv`](open-source-silicon-2026.csv) | 46 行设计数据，含仓库链接与 RTL 链接（UTF-8 BOM，Excel 可直接打开） |
 | [`enterprise-open-source-2026.csv`](enterprise-open-source-2026.csv) | 49 行企业数据 |
 
-本地浏览：直接双击两个 HTML 即可，无需服务器。两个页面顶部可以互相跳转。
+本地浏览：直接双击两个 HTML 即可，无需服务器；两个页面顶部可以互相跳转。
+
+## 常用直达链接（仓库 / RTL）
+
+| 设计 | 仓库 | RTL 目录 |
+|---|---|---|
+| Gemmini | [ucb-bar/gemmini](https://github.com/ucb-bar/gemmini) | [src/main/scala/gemmini](https://github.com/ucb-bar/gemmini/tree/master/src/main/scala/gemmini) |
+| NVDLA | [nvdla/hw](https://github.com/nvdla/hw) | [vmod](https://github.com/nvdla/hw/tree/nvdlav1/vmod) |
+| Ara | [pulp-platform/ara](https://github.com/pulp-platform/ara) | [hardware](https://github.com/pulp-platform/ara/tree/main/hardware) |
+| Spatz | [pulp-platform/spatz](https://github.com/pulp-platform/spatz) | [hw](https://github.com/pulp-platform/spatz/tree/main/hw) |
+| XiangShan（香山） | [OpenXiangShan/XiangShan](https://github.com/OpenXiangShan/XiangShan) | [src/main/scala/xiangshan](https://github.com/OpenXiangShan/XiangShan/tree/kunminghu-v3/src/main/scala/xiangshan) |
+| BOOM / SonicBOOM | [riscv-boom/riscv-boom](https://github.com/riscv-boom/riscv-boom) | [src/main/scala](https://github.com/riscv-boom/riscv-boom/tree/master/src/main/scala) |
+| OpenC910 | [T-Head-Semi/openc910](https://github.com/T-Head-Semi/openc910) | [C910_RTL_FACTORY/gen_rtl](https://github.com/T-Head-Semi/openc910/tree/main/C910_RTL_FACTORY/gen_rtl) |
+| CVA6（Ariane） | [openhwgroup/cva6](https://github.com/openhwgroup/cva6) | [core](https://github.com/openhwgroup/cva6/tree/master/core) |
+| OpenTitan | [lowrisc/opentitan](https://github.com/lowrisc/opentitan) | [hw](https://github.com/lowrisc/opentitan/tree/master/hw) |
+| CV32E40P（RI5CY） | [openhwgroup/cv32e40p](https://github.com/openhwgroup/cv32e40p) | [rtl](https://github.com/openhwgroup/cv32e40p/tree/master/rtl) |
+| C906（玄铁） | [XUANTIE-RV/openc906](https://github.com/XUANTIE-RV/openc906) | [C906_RTL_FACTORY/gen_rtl](https://github.com/XUANTIE-RV/openc906/tree/main/C906_RTL_FACTORY/gen_rtl) |
+| Celerity | [opencelerity.org](https://opencelerity.org/) | [bsg_manycore/v](https://github.com/bespoke-silicon-group/bsg_manycore/tree/master/v) |
+
+完整 46 条的链接在 `open-source-silicon-2026.md` 每个设计表的最后一列“链接”，以及 HTML 表格的路径/仓库文字上。
 
 ## 统计口径
 
-**设计：43 项**
+**设计：46 项**
 
-- 加速器 17 / CPU 24 / 安全 SoC 2
-- 流片：✅ 20 项有公开投片/回片/量产证据；◐ 6 项为物理实现或间接流片；✗ 16 项未见公开流片；— 1 项为可综合 CGRA 生成器
+- 加速器 17 / CPU 27 / 安全 SoC 2
+- 流片：✅ 23 项有公开投片/回片/量产证据；◐ 6 项为物理实现或间接流片；✗ 16 项未见公开流片；— 1 项为可综合 CGRA 生成器
 - **流片是加分项，不是门槛**：未流片但重要的设计（Ara、SIGMA、MAERI、Mempool 等）同样收录
 
 **企业：49 家**
@@ -32,7 +51,7 @@
 
 1. 加速器开源生态是“两超多强”：Berkeley（Gemmini/Chipyard）与 PULP（Ara/Spatz/Snitch/Occamy/RedMule）两条线贡献了大多数能跑完整栈的设计。
 2. 真正走到硅上的开源加速器，几乎都依附于一个大 SoC：Gemmini 依附 Chipyard，Spatz/Snitch 依附 Occamy，Ibex 依附 OpenTitan。
-3. CPU 侧的开源与流片记录最完整：从 32 位 MCU（SERV/PicoRV32/SCR1）到应用级（CVA6/OpenC910）再到高性能乱序（BOOM/XiangShan），每一档都有硅验证样本。
+3. CPU 侧的开源与流片记录最完整：从 32 位 MCU（SERV/PicoRV32/SCR1/CV32E40P）到应用级（CVA6/OpenC910）再到高性能乱序（BOOM/XiangShan），每一档都有硅验证样本。
 4. Transformer/LLM 加速器是开源洼地：SpAtten/A3/ELSA/FACT 均未开源 RTL，能用的是通用 GEMM 引擎（RedMule）与可编程向量/多核平台（Spatz/Occamy）。
 5. 企业开源大多停在“上一代/边缘产品”：NVDLA 而非 GPU、C910 而非 C920、E203 而非 N300、Rocket 而非 U74。
 
