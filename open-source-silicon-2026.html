@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源数字芯片设计地图（2026）</title>
+<style>
+  :root{
+    --bg:#f5f7fa;
+    --surface:#ffffff;
+    --surface-2:#fafbfc;
+    --ink:#151922;
+    --muted:#5d6675;
+    --line:#e4e8ef;
+    --line-strong:#d5dbe4;
+    --accent:#2457e6;
+    --accent-soft:#eef3ff;
+    --green:#0f7b4f;
+    --green-soft:#e8f6ef;
+    --amber:#9a5b00;
+    --amber-soft:#fff4e0;
+    --gray:#6b7280;
+    --gray-soft:#f1f3f6;
+    --purple:#6b3fa0;
+    --purple-soft:#f3ecfb;
+    --radius:12px;
+    --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.6;
+  }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+  .hero{
+    background:
+      radial-gradient(900px 300px at 12% -10%, #e8efff 0%, rgba(232,239,255,0) 60%),
+      radial-gradient(700px 260px at 88% 0%, #eaf7f0 0%, rgba(234,247,240,0) 55%),
+      var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .wrap{padding-top:38px;padding-bottom:26px}
+  .eyebrow{
+    margin:0 0 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);font-weight:600;
+  }
+  h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
+  .sub{margin:10px 0 0;color:var(--muted);max-width:860px;font-size:14.5px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .stat b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--muted)}
+  .stat.ok b{color:var(--green)}
+  .stat.warn b{color:var(--amber)}
+  .stat.dim b{color:var(--gray)}
+
+  .toolbar{
+    position:sticky;top:0;z-index:20;background:rgba(245,247,250,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    padding:12px 0;margin-bottom:18px;
+  }
+  .toolbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{
+    flex:1 1 280px;min-width:220px;position:relative;
+  }
+  .search input{
+    width:100%;padding:10px 12px 10px 34px;border:1px solid var(--line-strong);
+    border-radius:10px;background:var(--surface);font:inherit;font-size:13.5px;color:var(--ink);
+    outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(36,87,230,.12)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);
+    padding:8px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;
+    transition:all .15s;white-space:nowrap;
+  }
+  .chip:hover{border-color:#b9c4d6;color:var(--ink)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .select{
+    padding:9px 30px 9px 11px;border:1px solid var(--line-strong);border-radius:10px;
+    background:var(--surface);font:inherit;font-size:13px;color:var(--ink);cursor:pointer;outline:none;
+  }
+  .count{margin-left:auto;font-size:12.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+  .export{
+    border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+    padding:9px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer;
+  }
+  .export:hover{border-color:var(--accent);color:var(--accent)}
+
+  .table-wrap{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{
+    text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;background:var(--surface-2);
+    padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fbfcfe}
+  .name{font-weight:650;font-size:14px;letter-spacing:-.01em}
+  .sub2{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+    font-size:11.5px;font-weight:600;white-space:nowrap;line-height:1.5;
+  }
+  .badge.acc{background:var(--accent-soft);color:var(--accent)}
+  .badge.cpu{background:var(--green-soft);color:var(--green)}
+  .badge.sec{background:var(--purple-soft);color:var(--purple)}
+  .tape{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
+  .tape.yes{color:var(--green)}
+  .tape.partial{color:var(--amber)}
+  .tape.no{color:var(--gray)}
+  .tape.na{color:#8a94a6}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .tape.yes .dot{background:#17a06a;box-shadow:0 0 0 3px rgba(23,160,106,.12)}
+  .tape.partial .dot{background:#d18b1f;box-shadow:0 0 0 3px rgba(209,139,31,.14)}
+  .tape.no .dot{background:#9aa3b2}
+  .tape.na .dot{background:#c3cad6}
+  .tape-note{display:block;color:var(--muted);font-size:11.5px;font-weight:400;margin-top:3px;white-space:normal;line-height:1.45}
+  code{
+    font-family:var(--mono);font-size:12px;background:#f4f6f9;border:1px solid #e8ecf3;
+    padding:1px 5px;border-radius:5px;color:#243044;word-break:break-all;
+  }
+  .repo{display:block;margin-top:5px;color:var(--muted);font-family:var(--mono);font-size:11.5px;word-break:break-all}
+  .lang{font-size:12.5px;color:#2f3948}
+  .venue{font-size:12.5px;color:#2f3948;line-height:1.45}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:14px}
+
+  .legend{
+    display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+    margin:14px 2px 0;color:var(--muted);font-size:12px;
+  }
+  .legend b{color:var(--ink);font-weight:600}
+  footer{margin:26px 0 40px;color:#8a94a6;font-size:12px}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:900px){
+    h1{font-size:27px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .count{margin-left:0}
+    .table-wrap{overflow-x:auto}
+    table{min-width:980px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Open-Source Silicon · Digital ASIC · 2026</p>
+    <h1>开源数字芯片设计地图</h1>
+    <p class="sub">43 个可获取 RTL 的数字芯片设计，加速器优先、CPU 其次；每条标注论文/仓库来源、实现语言、流片状态与 RTL 代码目录。流片是加分项，不是门槛。<a href="enterprise-open-source-2026.html" style="color:var(--accent);text-decoration:none;font-weight:600">　企业维度盘点（49 家）→</a></p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">43</b><span>收录设计</span></div>
+      <div class="stat ok"><b id="s-yes">20</b><span>已流片（有公开证据）</span></div>
+      <div class="stat warn"><b id="s-partial">6</b><span>物理实现 / 间接流片</span></div>
+      <div class="stat dim"><b id="s-no">17</b><span>未见公开流片 / 不适用</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索名称、机构、语言、工艺、关键词…" autocomplete="off">
+    </div>
+    <div class="chips" id="cats">
+      <button class="chip active" data-c="all">全部</button>
+      <button class="chip" data-c="acc">加速器</button>
+      <button class="chip" data-c="cpu">CPU</button>
+      <button class="chip" data-c="sec">安全 SoC</button>
+    </div>
+    <select class="select" id="tape">
+      <option value="all">全部流片状态</option>
+      <option value="yes">✅ 已流片</option>
+      <option value="partial">◐ 部分 / 间接</option>
+      <option value="no">✗ 未见公开</option>
+      <option value="na">— 不适用</option>
+    </select>
+    <button class="export" id="csv">导出 CSV</button>
+    <span class="count" id="count">显示 43 / 43</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">名称</th>
+          <th style="width:8%">分类</th>
+          <th style="width:22%">来源 / 论文</th>
+          <th style="width:13%">语言</th>
+          <th style="width:16%">流片</th>
+          <th style="width:25%">RTL 目录（仓库）</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><span class="tape yes"><span class="dot"></span>已流片</span>：有投片/回片/量产公开证据</span>
+    <span><span class="tape partial"><span class="dot"></span>部分/间接</span>：有物理实现或间接流片证据</span>
+    <span><span class="tape no"><span class="dot"></span>未见公开</span>：不代表不能流片</span>
+    <span><span class="tape na"><span class="dot"></span>不适用</span>：生成器/工具链</span>
+  </div>
+
+  <footer>
+    数据核对至 2026-10-20。RTL 目录为默认分支下的相对路径，克隆后以 README 与 `filelist.f`/`Bender.yml` 为准。
+    流片状态区分 tape-out、bring-up 与 production；未把“投片”写成“量产”。许可证以各仓库 LICENSE 为准（Apache-2.0 / BSD / MIT / Solderpad / MulanPSL 等）。
+  </footer>
+</main>
+
+<script>
+const DATA = [
+  // ===== 加速器 =====
+  {n:"Gemmini", c:"acc", s:"systolic array DNN 加速器生成器", v:"DAC 2021（最佳论文，UC Berkeley）", l:"Chisel→Verilog", t:"yes", tn:"生成器产出的加速器已流片", r:"ucb-bar/gemmini", p:"src/main/scala/gemmini/"},
+  {n:"NVDLA", c:"acc", s:"工业级可配置 DNN 推理 IP", v:"NVIDIA 开源项目（无顶会论文）", l:"Verilog", t:"partial", tn:"DLA 已产品化；开源 nvdlav1 无独立流片披露", r:"nvdla/hw", p:"vmod/（cmod/ 为 C 模型）"},
+  {n:"VTA", c:"acc", s:"DNN 加速器 + TVM 编译栈", v:"arXiv:1807.04188（2018）", l:"Verilog + Chisel", t:"no", tn:"面向 FPGA", r:"apache/tvm-vta", p:"hardware/"},
+  {n:"MAERI", c:"acc", s:"可重构互连 DNN 加速器", v:"ASPLOS 2018（Georgia Tech）", l:"Bluespec SystemVerilog", t:"no", tn:"RTL/仿真评估", r:"maeri-project/MAERI_bsv", p:"src/ + AcceleratorConfig.bsv"},
+  {n:"SIGMA", c:"acc", s:"稀疏/不规则 GEMM（训练）", v:"HPCA 2020（最佳论文）", l:"Verilog / SystemVerilog", t:"no", tn:"28nm 综合/布局评估", r:"gt-synergy-lab/SIGMA", p:"vmod/、gen_vmod/、tb/"},
+  {n:"DNNWeaver", c:"acc", s:"DNN→FPGA 加速器生成器", v:"MICRO 2016（Georgia Tech/UCSD）", l:"Verilog 模板 + Python", t:"no", tn:"面向 FPGA", r:"dnnweaver（Bitbucket 镜像）", p:"fpga/、designs/"},
+  {n:"Spatial", c:"acc", s:"空间加速器 DSL / 编译器", v:"PLDI 2018（Stanford）", l:"Scala DSL→Verilog", t:"no", tn:"未见公开流片", r:"stanford-ppl/spatial", p:"src/（编译器）、fringe/（硬件库）"},
+  {n:"OpenTPU", c:"acc", s:"TPU 行为级复现（教学）", v:"UCSB ArchLab 技术报告", l:"PyRTL→Verilog", t:"no", tn:"无", r:"UCSBarchLab/OpenTPU", p:"根目录 *.py；old/ 为旧版"},
+  {n:"RedMule", c:"acc", s:"FP16/FP8 GEMM 引擎（TinyML / transformer 线性层）", v:"FGCS 2023（ETH/PULP）", l:"SystemVerilog", t:"no", tn:"22nm 实现评估", r:"pulp-platform/redmule", p:"rtl/"},
+  {n:"Ara", c:"acc", s:"RVV 向量处理器（Ariane + lane 向量单元）", v:"IEEE TVLSI 2020（ETH/PULP）", l:"SystemVerilog", t:"no", tn:"22FDX 布局 >1GHz，无回片公开", r:"pulp-platform/ara", p:"hardware/"},
+  {n:"Spatz", c:"acc", s:"紧凑 RVV 协处理器（512-bit VLEN）", v:"IEEE TCAD 2025（ETH/PULP）", l:"SystemVerilog", t:"yes", tn:"随 Occamy 12nm 流片", r:"pulp-platform/spatz", p:"hw/spatz_vpu、hw/system/spatz_cluster"},
+  {n:"Snitch", c:"acc", s:"小型标量核 / 加速器宿主", v:"IEEE TC 2021（ETH/PULP）", l:"SystemVerilog", t:"yes", tn:"随 Occamy 等系统 12nm 流片", r:"pulp-platform/snitch", p:"hw/（仓库已归档）"},
+  {n:"Vicuna", c:"acc", s:"RVV Zve32x 向量协处理器（时序可预测）", v:"ECRTS 2021（TU Wien）", l:"SystemVerilog", t:"no", tn:"面向 FPGA", r:"vproc/vicuna", p:"rtl/"},
+  {n:"Hwacha", c:"acc", s:"RoCC 向量协处理器（RVV 前身）", v:"UC Berkeley 技术报告 2015", l:"Chisel", t:"no", tn:"仓库已归档", r:"ucb-bar/hwacha", p:"src/main/scala/hwacha/"},
+  {n:"Occamy", c:"acc", s:"双 chiplet、432 核 RISC-V 加速系统", v:"ISSCC 2024；arXiv:2501.07330", l:"SystemVerilog", t:"yes", tn:"12nm FinFET 双 chiplet + HBM2E", r:"pulp-platform/occamy", p:"hw/"},
+  {n:"Mempool", c:"acc", s:"256 核共享 L1 众核集群", v:"IEEE TC 2023（ETH/PULP）", l:"SystemVerilog", t:"partial", tn:"22nm FDX 全流程 P&R（600MHz、12.8mm²）", r:"pulp-platform/mempool", p:"hardware/"},
+  {n:"CGRA-ME 2.0", c:"acc", s:"CGRA 建模 / 映射 / Verilog 生成", v:"ASAP 2017；DATE 2024（Toronto）", l:"C++ 工具链→Verilog", t:"na", tn:"生成器，可综合做 PPA", r:"cgra-me.ece.utoronto.ca", p:"src/core、src/modules"},
+
+  // ===== 安全 SoC =====
+  {n:"OpenTitan", c:"sec", s:"开源硅根信任 SoC（Ibex 双锁步 + AES/HMAC/KMAC/OTBN）", v:"lowRISC（工业级开源）", l:"SystemVerilog", t:"yes", tn:"Earl Grey 2023-11 投片，2024-02 验证硅，Chromebook 量产", r:"lowrisc/opentitan", p:"hw/（hw/ip/、hw/top_earlgrey/）"},
+  {n:"Caliptra", c:"sec", s:"数据中心 RoT（密码引擎 + 测量/attestation）", v:"OCP / CHIPS Alliance 2.0", l:"SystemVerilog", t:"partial", tn:"随多家 SoC 集成，逐款流片未公开", r:"chipsalliance/caliptra-rtl", p:"src/integration/、src/riscv_core/veer_el2/"},
+
+  // ===== CPU =====
+  {n:"XiangShan（香山）", c:"cpu", s:"高性能乱序 RV64GCBK", v:"MICRO 2022；IEEE Micro Top Pick 2023", l:"Chisel", t:"yes", tn:"雁栖湖 28nm/1.3GHz；南湖 14nm/2GHz", r:"OpenXiangShan/XiangShan", p:"src/main/scala/xiangshan/"},
+  {n:"BOOM / SonicBOOM", c:"cpu", s:"乱序 RV64GC，教学与研究并重", v:"UCB 博士论文 2018；CARRV 2020", l:"Chisel", t:"yes", tn:"BOOM v2 TSMC 28nm HPM", r:"riscv-boom/riscv-boom", p:"src/main/scala/（exu/、lsu/、ifu/）"},
+  {n:"Rocket Chip", c:"cpu", s:"顺序 RV64GC 核 + SoC 生成器", v:"UCB 技术报告 2016", l:"Chisel", t:"yes", tn:"多次流片（SiFive FE310/HiFive 等）", r:"chipsalliance/rocket-chip", p:"src/main/scala/rocket/"},
+  {n:"OpenC910", c:"cpu", s:"乱序 RV64 应用级核（玄铁 C910 开源版）", v:"平头哥 2021 云栖大会开源", l:"Verilog", t:"yes", tn:"C910 12nm、16 核 2.5GHz；玄铁出货 25 亿+", r:"T-Head-Semi/openc910", p:"C910_RTL_FACTORY/"},
+  {n:"BlackParrot", c:"cpu", s:"Linux-capable 多核 RV64GC", v:"IEEE Micro 2020（Boston University）", l:"SystemVerilog", t:"yes", tn:"12nm 四核 / 双核宿主；28nm 异构双核", r:"black-parrot/black-parrot", p:"bp_fe/、bp_be/、bp_me/、bp_top/"},
+  {n:"CVA6（Ariane）", c:"cpu", s:"应用级顺序 RV64GC，Linux 可跑", v:"ETH Zurich/PULP；OpenHW Group", l:"SystemVerilog", t:"yes", tn:"Ariane 22nm FDX（1.7GHz 级）", r:"openhwgroup/cva6", p:"core/、corev_apu/"},
+  {n:"Ibex", c:"cpu", s:"嵌入式 RV32IMC，2/3 级流水", v:"lowRISC（OpenTitan 的 CPU）", l:"SystemVerilog", t:"yes", tn:"作为 OpenTitan Earl Grey 双锁步核流片", r:"lowRISC/ibex", p:"rtl/"},
+  {n:"E203（蜂鸟）", c:"cpu", s:"超低功耗 RV32IMC", v:"芯来科技（Nuclei）开源", l:"Verilog", t:"no", tn:"公开记录未见（FPGA 为主）", r:"riscv-mcu/e203_hbirdv2", p:"rtl/"},
+  {n:"VexRiscv", c:"cpu", s:"可配置 RV32/RV64，插件式流水线", v:"SpinalHDL 社区", l:"SpinalHDL→Verilog", t:"partial", tn:"多款第三方 SoC/ASIC 采用，官方未统一披露", r:"SpinalHDL/VexRiscv", p:"src/main/scala/vexriscv/"},
+  {n:"NaxRiscv", c:"cpu", s:"乱序 RV32/RV64，LiteX 友好", v:"SpinalHDL 社区", l:"SpinalHDL→Verilog", t:"no", tn:"FPGA/LiteX 为主", r:"SpinalHDL/NaxRiscv", p:"src/main/scala/naxriscv/"},
+  {n:"SERV", c:"cpu", s:"位串行 RV32I，极小面积", v:"Olof Kindgren", l:"Verilog", t:"yes", tn:"SKY130 OpenMPW 等开源流片", r:"olofk/serv", p:"rtl/"},
+  {n:"PicoRV32", c:"cpu", s:"面积优化 RV32IMC", v:"Claire Wolf / YosysHQ", l:"Verilog", t:"yes", tn:"PicoSoC 180nm、Tiny Tapeout 等", r:"YosysHQ/picorv32", p:"根目录 picorv32.v（单文件）"},
+  {n:"NEORV32", c:"cpu", s:"MCU 级 RV32，外设齐全", v:"Stephan Nolting", l:"VHDL", t:"no", tn:"FPGA", r:"stnolting/neorv32", p:"rtl/core/"},
+  {n:"SCR1", c:"cpu", s:"MCU 级 RV32I/E，AXI/AHB", v:"Syntacore", l:"SystemVerilog", t:"yes", tn:"厂商称 silicon-proven（含 full-wafer production）", r:"syntacore/scr1", p:"src/core/、src/top/"},
+  {n:"VeeR EH1", c:"cpu", s:"嵌入式 RV32IMC，双线程", v:"Western Digital / CHIPS Alliance", l:"Verilog", t:"partial", tn:"厂商称已产品化验证；开源版无独立流片披露", r:"chipsalliance/Cores-VeeR-EH1", p:"design/（ifu/、exu/、lsu/、dec/）"},
+  {n:"Shakti C-Class", c:"cpu", s:"嵌入式/应用级 RV64，印度国家处理器计划", v:"IIT Madras", l:"Bluespec SystemVerilog", t:"yes", tn:"RISECREEK 22nm Intel FFL（350MHz）；RIMO 180nm", r:"gitlab.com/shaktiproject/cores", p:"c-class/（BSV 源码）"},
+  {n:"OpenPiton", c:"cpu", s:"众核框架（SPARC v9，可换 RISC-V 核）", v:"ASPLOS 2016（Princeton）", l:"Verilog", t:"yes", tn:"Piton 25 核 32nm SOI、1GHz", r:"PrincetonUniversity/openpiton", p:"piton/design/*/rtl/"},
+  {n:"OpenSPARC T1", c:"cpu", s:"8 核 32 线程 SPARC v9", v:"Sun Microsystems 2006 开源", l:"Verilog", t:"yes", tn:"UltraSPARC T1 90nm（2005）", r:"官方发布包（Oracle）", p:"design/"},
+  {n:"NutShell（果壳）", c:"cpu", s:"教学/研究 RV64GC SoC", v:"一生一芯（RISC-V Summit 2020）", l:"Chisel", t:"yes", tn:"中芯国际 110nm，跑 Linux/UCAS-Core", r:"OSCPU/NutShell", p:"src/"},
+  {n:"Vortex", c:"cpu", s:"RISC-V SIMT GPGPU", v:"Georgia Tech 开源项目", l:"SystemVerilog", t:"no", tn:"FPGA 与 28nm 综合流程", r:"vortexgpgpu/vortex", p:"hw/"},
+  {n:"Nyuzi", c:"cpu", s:"GPGPU（教学/研究）", v:"Jeff Bush", l:"SystemVerilog / Verilog", t:"no", tn:"无", r:"jbush001/NyuziProcessor", p:"rtl/"},
+  {n:"MIAOW", c:"cpu", s:"GPGPU（AMD 开源 RTL）", v:"ISCA 2015", l:"Verilog", t:"no", tn:"无", r:"miaow-gpu/miaow", p:"src/"},
+  {n:"LEON3", c:"cpu", s:"SPARC V8 嵌入式核", v:"Cobham Gaisler GRLIB", l:"VHDL", t:"yes", tn:"航天/工业多款芯片（GR716 等）", r:"GRLIB 发布包", p:"lib/gaisler/leon3/"},
+  {n:"mor1kx", c:"cpu", s:"OpenRISC 1000 实现", v:"OpenCores", l:"Verilog", t:"partial", tn:"ORSoC 等商用流片，公开记录零散", r:"openrisc/mor1kx", p:"rtl/"}
+];
+
+const CAT = {acc:["加速器","acc"], cpu:["CPU","cpu"], sec:["安全 SoC","sec"]};
+const TAPE = {yes:["已流片","yes"], partial:["部分/间接","partial"], no:["未见公开","no"], na:["不适用","na"]};
+
+const tbody = document.getElementById("tbody");
+const q = document.getElementById("q");
+const tapeSel = document.getElementById("tape");
+const countEl = document.getElementById("count");
+let cat = "all";
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function render(){
+  const kw = q.value.trim().toLowerCase();
+  const tv = tapeSel.value;
+  const rows = DATA.filter(d => {
+    if (cat !== "all" && d.c !== cat) return false;
+    if (tv !== "all" && d.t !== tv) return false;
+    if (!kw) return true;
+    const hay = [d.n,d.s,d.v,d.l,d.tn,d.r,d.p,CAT[d.c][0],TAPE[d.t][0]].join(" ").toLowerCase();
+    return hay.includes(kw);
+  });
+  tbody.innerHTML = rows.length ? rows.map(d => `
+    <tr>
+      <td><span class="name">${esc(d.n)}</span><span class="sub2">${esc(d.s)}</span></td>
+      <td><span class="badge ${CAT[d.c][1]}">${CAT[d.c][0]}</span></td>
+      <td><span class="venue">${esc(d.v)}</span></td>
+      <td><span class="lang">${esc(d.l)}</span></td>
+      <td><span class="tape ${d.t}"><span class="dot"></span>${TAPE[d.t][0]}</span><span class="tape-note">${esc(d.tn)}</span></td>
+      <td><code>${esc(d.p)}</code><span class="repo">${esc(d.r)}</span></td>
+    </tr>`).join("") : `<tr><td colspan="6" class="empty">没有匹配的条目，换个关键词试试。</td></tr>`;
+  countEl.textContent = `显示 ${rows.length} / ${DATA.length}`;
+}
+
+document.querySelectorAll("#cats .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#cats .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    cat = btn.dataset.c;
+    render();
+  });
+});
+q.addEventListener("input", render);
+tapeSel.addEventListener("change", render);
+
+document.getElementById("csv").addEventListener("click", () => {
+  const head = ["名称","分类","定位","来源","语言","流片","流片说明","仓库","RTL目录"];
+  const lines = [head.join(",")].concat(DATA.map(d => [
+    d.n, CAT[d.c][0], d.s, d.v, d.l, TAPE[d.t][0], d.tn, d.r, d.p
+  ].map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "open-source-silicon-2026.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// 统计用真实数据回填，避免文案与数据不一致
+document.getElementById("s-total").textContent = DATA.length;
+document.getElementById("s-yes").textContent = DATA.filter(d=>d.t==="yes").length;
+document.getElementById("s-partial").textContent = DATA.filter(d=>d.t==="partial").length;
+document.getElementById("s-no").textContent = DATA.filter(d=>d.t==="no"||d.t==="na").length;
+
+render();
+</script>
+</body>
+</html>

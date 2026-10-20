@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业开源芯片图谱（2026）</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --surface:#fff; --surface-2:#fafbfc; --ink:#151922; --muted:#5d6675;
+    --line:#e4e8ef; --line-strong:#d5dbe4; --accent:#2457e6; --accent-soft:#eef3ff;
+    --green:#0f7b4f; --green-soft:#e8f6ef; --amber:#9a5b00; --amber-soft:#fff4e0;
+    --red:#a32929; --red-soft:#fdeeee; --gray:#6b7280; --gray-soft:#f1f3f6;
+    --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,"Liberation Mono",monospace;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.6}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+  .hero{background:radial-gradient(900px 300px at 12% -10%,#e8efff 0,rgba(232,239,255,0) 60%),radial-gradient(700px 260px at 88% 0,#fff1e6 0,rgba(255,241,230,0) 55%),var(--surface);border-bottom:1px solid var(--line)}
+  .hero .wrap{padding-top:36px;padding-bottom:24px}
+  .eyebrow{margin:0 0 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{margin:0;font-size:33px;line-height:1.25;letter-spacing:-.02em}
+  .sub{margin:10px 0 0;color:var(--muted);max-width:900px;font-size:14.5px}
+  .answer{margin:16px 0 0;padding:12px 14px;border:1px solid #dfe6f5;background:#f7faff;border-radius:10px;font-size:13.5px;color:#2b3a55;max-width:1000px}
+  .answer b{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .stat b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--muted)}
+  .stat.g b{color:var(--green)} .stat.y b{color:var(--amber)} .stat.r b{color:var(--red)}
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(245,247,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:16px}
+  .toolbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 280px;min-width:220px;position:relative}
+  .search input{width:100%;padding:10px 12px 10px 34px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font:inherit;font-size:13.5px;outline:none}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(36,87,230,.12)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);padding:8px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  .chip:hover{border-color:#b9c4d6;color:var(--ink)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .select{padding:9px 30px 9px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font:inherit;font-size:13px;cursor:pointer;outline:none}
+  .count{margin-left:auto;font-size:12.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+  .export{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+  .export:hover{border-color:var(--accent);color:var(--accent)}
+  .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface-2);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fbfcfe}
+  .co{font-weight:650;font-size:14px;letter-spacing:-.01em}
+  .reg{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .badge.g{background:var(--green-soft);color:var(--green)}
+  .badge.y{background:var(--amber-soft);color:var(--amber)}
+  .badge.r{background:var(--red-soft);color:var(--red)}
+  .badge.l{background:var(--gray-soft);color:var(--gray);font-family:var(--mono);font-weight:600}
+  .open{font-size:12.5px;color:#2f3948;line-height:1.5}
+  .note{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.45}
+  code{font-family:var(--mono);font-size:12px;background:#f4f6f9;border:1px solid #e8ecf3;padding:1px 5px;border-radius:5px;color:#243044;word-break:break-all}
+  .repo-line{display:block;margin-top:4px}
+  .empty{padding:40px;text-align:center;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:14px 2px 0;color:var(--muted);font-size:12px;align-items:center}
+  footer{margin:24px 0 40px;color:#8a94a6;font-size:12px}
+  footer a{color:var(--accent);text-decoration:none}
+  @media (max-width:900px){h1{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.count{margin-left:0}.table-wrap{overflow-x:auto}table{min-width:1000px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Enterprise Open-Source Silicon · 2026</p>
+    <h1>企业开源芯片图谱</h1>
+    <p class="sub">49 家企业，按“是否开源可综合的核心 RTL”分三档；区分 L2 核心 RTL / L3 硬件周边 / L4 软件与文档，避免把“开源 SDK”当成“开源芯片”。<a href="open-source-silicon-2026.html" style="color:var(--accent);text-decoration:none;font-weight:600">　返回 43 个开源设计清单 →</a></p>
+    <div class="answer">
+      <b>先回答那个问题：</b>不是“都没有开源”。准确地说——<b>GPU/CPU/SoC 的核心 RTL，大厂几乎都不开；但企业开源 RTL 的名单比想象的长</b>：NVIDIA NVDLA、平头哥 OpenC910/C906、芯来 E203、Google OpenTitan/Open Se Cura、Microsoft Caliptra、IBM A2O、Oracle OpenSPARC、WDC VeeR、SiFive Rocket、lowRISC Ibex、OpenHW CVA6 都是可综合的真 RTL。高通、博通、AMD、Intel、Arm 主要停在硬件周边/软件层。
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-total">49</b><span>覆盖企业</span></div>
+      <div class="stat g"><b id="s-g">11</b><span>开源核心 RTL（L2）</span></div>
+      <div class="stat y"><b id="s-y">8</b><span>只开源硬件周边（L3）</span></div>
+      <div class="stat r"><b id="s-r">30</b><span>无公开核心 RTL（L4/闭源）</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索企业、产品、项目、关键词…" autocomplete="off">
+    </div>
+    <div class="chips" id="st">
+      <button class="chip active" data-s="all">全部</button>
+      <button class="chip" data-s="g">🟢 有核心 RTL</button>
+      <button class="chip" data-s="y">🟡 仅硬件周边</button>
+      <button class="chip" data-s="r">🔴 无公开 RTL</button>
+    </div>
+    <select class="select" id="reg">
+      <option value="all">全部地区</option>
+      <option value="中国">中国</option>
+      <option value="美国">美国</option>
+      <option value="英国">英国</option>
+      <option value="其他">其他</option>
+    </select>
+    <button class="export" id="csv">导出 CSV</button>
+    <span class="count" id="count">显示 49 / 49</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%">企业</th>
+          <th style="width:8%">地区</th>
+          <th style="width:11%">开源层级</th>
+          <th style="width:27%">开源的到底是什么</th>
+          <th style="width:26%">代表项目 / 仓库</th>
+          <th style="width:14%">核心 RTL 状态</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><span class="badge g">🟢 L2</span> 企业自己开源了可综合的核心 RTL</span>
+    <span><span class="badge y">🟡 L3</span> 开源参考设计 / FPGA 加速器 / 外设 IP / 固件</span>
+    <span><span class="badge r">🔴 L4</span> 仅软件 / SDK / 文档，或完全闭源</span>
+  </div>
+
+  <footer>
+    覆盖 49 家（中国 29 / 美国 15 / 英国 2 / 加拿大 1 / 韩国 1 / 国际联盟 1）。数据核对至 2026-10-20。
+    同一集团下属公司分开列（阿里云 vs 平头哥；Google 的 TPU 与 OpenTitan 分开看）。
+    另：Marvell、Cerebras、SambaNova、Groq、Graphcore、Esperanto、Ventana、Ampere、Andes，以及国内的比特大陆、嘉楠、沐曦、景嘉微、中昊芯英、希姆计算等也无公开核心 RTL，未单列。
+  </footer>
+</main>
+
+<script>
+const DATA = [
+  // ===== L2：有核心 RTL =====
+  {co:"NVIDIA", reg:"美国", st:"g", lv:"L2", open:"NVDLA（DNN 推理加速器）", repo:"nvdla/hw → vmod/", note:"基于 Xavier DLA；开源版无独立流片披露；NVIDIA 自定义许可"},
+  {co:"平头哥 T-Head（阿里）", reg:"中国", st:"g", lv:"L2", open:"OpenC910 / OpenC906 / OpenE906 / OpenE902", repo:"XUANTIE-RV/openc910 → C910_RTL_FACTORY/gen_rtl/", note:"C910 12nm 量产（16 核 2.5GHz 版本）；C906 用于全志 D1；Apache-2.0"},
+  {co:"芯来科技 Nuclei", reg:"中国", st:"g", lv:"L2", open:"E203（蜂鸟）RV32IMC", repo:"riscv-mcu/e203_hbirdv2 → rtl/", note:"Apache-2.0；商用 N100/N200/N300 不开源"},
+  {co:"Google", reg:"美国", st:"g", lv:"L2", open:"OpenTitan（安全 SoC）、Open Se Cura（安全 ML SoC）", repo:"lowrisc/opentitan → hw/；opensecura.googlesource.com → hw/", note:"OpenTitan 2023-11 投片、2024-02 验证硅、量产；TPU 闭源"},
+  {co:"Microsoft", reg:"美国", st:"g", lv:"L2", open:"Caliptra（数据中心 RoT）", repo:"chipsalliance/caliptra-rtl → src/", note:"随多家 SoC 集成；Pluton 闭源"},
+  {co:"IBM", reg:"美国", st:"g", lv:"L2", open:"A2O / A2I（POWER）、Microwatt", repo:"OpenPOWERFoundation/a2o → rel/src/verilog/work", note:"A2O 未产品化；Microwatt 有 SKY130 社区流片"},
+  {co:"Oracle / Sun", reg:"美国", st:"g", lv:"L2", open:"OpenSPARC T1 / T2", repo:"官方发布包 → design/", note:"UltraSPARC T1 90nm（2005）、T2 65nm（2007）已流片"},
+  {co:"Western Digital", reg:"美国", st:"g", lv:"L2", open:"VeeR EH1 / EL2（RV32IMC）", repo:"chipsalliance/Cores-VeeR-EH1 → design/", note:"厂商称产品级；开源版无独立流片披露"},
+  {co:"SiFive", reg:"美国", st:"g", lv:"L2", open:"Rocket Chip（共同开发）、sifive-blocks 外设 IP", repo:"chipsalliance/rocket-chip → src/main/scala/rocket/", note:"Rocket 多次流片；商用 U74/P670 闭源"},
+  {co:"lowRISC", reg:"英国", st:"g", lv:"L2", open:"Ibex（RV32IMC）", repo:"lowRISC/ibex → rtl/", note:"非营利；OpenTitan 的 CPU"},
+  {co:"OpenHW Group", reg:"国际", st:"g", lv:"L2", open:"CVA6（RV64GC 应用级）", repo:"openhwgroup/cva6 → core/", note:"Ariane 22nm FDX（1.7GHz 级）；国际联盟"},
+
+  // ===== L3：只开源硬件周边 =====
+  {co:"AMD（含 Xilinx）", reg:"美国", st:"y", lv:"L3", open:"OpenSIL 固件、GPUOpen/ROCm、Xilinx FINN/PYNQ/Vitis 库", repo:"Xilinx/finn；AMD OpenSIL", note:"Ryzen/RDNA/CDNA RTL 闭源"},
+  {co:"Intel", reg:"美国", st:"y", lv:"L3", open:"OPAE、OpenVINO、oneAPI、FPGA 参考设计", repo:"OPAE/opae-sdk", note:"Xeon/Arc RTL 闭源"},
+  {co:"Qualcomm", reg:"美国", st:"y", lv:"L3", open:"Hexagon LLVM 后端、FastRPC、AI Hub 工具", repo:"github.com/quic", note:"Snapdragon RTL 闭源"},
+  {co:"Broadcom", reg:"美国", st:"y", lv:"L3", open:"SAI、OpenNSL、OF-DPA 网络接口", repo:"opencomputeproject/SAI", note:"Tomahawk/Trident RTL 闭源"},
+  {co:"Arm", reg:"英国", st:"y", lv:"L3", open:"CMSIS、Compute Library、Mbed OS", repo:"ARM-software/*", note:"CPU/GPU/NPU RTL 只授权"},
+  {co:"Tenstorrent", reg:"加拿大", st:"y", lv:"L3", open:"riscv-ocelot（BOOM 衍生乱序核）、tt-metal/tt-forge", repo:"tenstorrent/riscv-ocelot", note:"Ascalon 商用 IP 未公开 RTL"},
+  {co:"芯原 VeriSilicon", reg:"中国", st:"y", lv:"L3", open:"Open Se Cura 中开源 ISP IP", repo:"Open Se Cura → hw/", note:"商用 IP 不开源"},
+  {co:"地平线 Horizon", reg:"中国", st:"y", lv:"L3", open:"TogetherROS、OpenExplorer（部分）", repo:"HorizonRobotics/togetheros", note:"BPU RTL 闭源"},
+
+  // ===== L4 / 闭源 =====
+  {co:"昆仑芯（百度）", reg:"中国", st:"r", lv:"L4", open:"PaddlePaddle 等 AI 框架/软件", repo:"—", note:"昆仑 1/2 RTL 闭源"},
+  {co:"字节跳动", reg:"中国", st:"r", lv:"—", open:"无芯片相关开源；开源物是基础软件/算法", repo:"—", note:"无公开芯片"},
+  {co:"燧原 Enflame", reg:"中国", st:"r", lv:"—", open:"无公开 RTL；TopsRider 软件闭源", repo:"—", note:"邃思 RTL 闭源"},
+  {co:"寒武纪 Cambricon", reg:"中国", st:"r", lv:"L4", open:"BANG/CNNL 为商用 SDK（未见公开源码）", repo:"—", note:"MLU RTL 闭源"},
+  {co:"华为海思 HiSilicon", reg:"中国", st:"r", lv:"L4", open:"OpenHarmony、MindSpore、CANN（部分）", repo:"—", note:"麒麟/昇腾 RTL 闭源"},
+  {co:"壁仞 Biren", reg:"中国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"BR100 RTL 闭源"},
+  {co:"摩尔线程", reg:"中国", st:"r", lv:"L4", open:"Torch-MUSA 等软件开源；MUSA SDK 部分开放", repo:"MooreThreads/Torch-MUSA", note:"GPU RTL 闭源"},
+  {co:"天数智芯 Iluvatar", reg:"中国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"天垓/智铠 RTL 闭源"},
+  {co:"黑芝麻 Black Sesame", reg:"中国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"华山/武当 RTL 闭源"},
+  {co:"海光 Hygon", reg:"中国", st:"r", lv:"—", open:"无公开 RTL（x86 授权）", repo:"—", note:"深算 RTL 闭源"},
+  {co:"飞腾 Phytium", reg:"中国", st:"r", lv:"—", open:"无公开 RTL（Arm 授权）", repo:"—", note:"腾云/腾锐 RTL 闭源"},
+  {co:"申威 Sunway", reg:"中国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"SW26010 RTL 闭源"},
+  {co:"兆芯 Zhaoxin", reg:"中国", st:"r", lv:"—", open:"无公开 RTL（x86 授权）", repo:"—", note:"开先/开胜 RTL 闭源"},
+  {co:"中兴 ZTE", reg:"中国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"珠峰 RTL 闭源"},
+  {co:"紫光展锐 UNISOC", reg:"中国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"唐古拉/虎贲 RTL 闭源"},
+  {co:"阿里云", reg:"中国", st:"r", lv:"—", open:"倚天 710（ARM）RTL 闭源", repo:"—", note:"平头哥见 L2"},
+  {co:"全志 Allwinner", reg:"中国", st:"r", lv:"L4", open:"Tina Linux BSP、sunxi 文档", repo:"linux-sunxi", note:"D1 内置开源 C906，但 SoC RTL 闭源"},
+  {co:"瑞芯微 Rockchip", reg:"中国", st:"r", lv:"L4", open:"Linux BSP、RKNN 工具链（部分）", repo:"rockchip-linux", note:"RK3588 RTL 闭源"},
+  {co:"晶晨 Amlogic", reg:"中国", st:"r", lv:"L4", open:"BSP/文档", repo:"—", note:"S905 RTL 闭源"},
+  {co:"赛昉 StarFive", reg:"中国", st:"r", lv:"L4", open:"VisionFive SDK、OpenHarmony 支持", repo:"starfive-tech", note:"JH7110 用 SiFive U74，RTL 闭源"},
+  {co:"乐鑫 Espressif", reg:"中国", st:"r", lv:"L4", open:"ESP-IDF、BSP/示例", repo:"espressif/esp-idf", note:"ESP32 RTL 闭源"},
+  {co:"沁恒 WCH", reg:"中国", st:"r", lv:"L4", open:"OpenWCH SDK/示例", repo:"openwch", note:"CH32V RTL 闭源"},
+  {co:"兆易 GigaDevice", reg:"中国", st:"r", lv:"L4", open:"GD32 SDK", repo:"—", note:"GD32V 用 Nuclei 核，RTL 闭源"},
+  {co:"腾讯", reg:"中国", st:"r", lv:"L4", open:"Tengine、TencentOS", repo:"OAID/Tengine", note:"紫霄/沧海/玄灵 RTL 闭源"},
+  {co:"龙芯 Loongson", reg:"中国", st:"r", lv:"L1/L4", open:"LoongArch ISA、OpenLoong 社区", repo:"loongson", note:"3A6000 RTL 闭源"},
+  {co:"Apple", reg:"美国", st:"r", lv:"L4", open:"Darwin、Swift、MLX", repo:"—", note:"M/A 系列 RTL 闭源"},
+  {co:"Samsung", reg:"韩国", st:"r", lv:"L4", open:"Tizen、ONE", repo:"—", note:"Exynos RTL 闭源"},
+  {co:"Tesla", reg:"美国", st:"r", lv:"—", open:"无公开 RTL", repo:"—", note:"FSD/Dojo RTL 闭源"},
+  {co:"Meta", reg:"美国", st:"r", lv:"L3", open:"OCP 硬件规范", repo:"OpenComputeProject", note:"MTIA RTL 闭源"},
+  {co:"Amazon", reg:"美国", st:"r", lv:"L4", open:"Neuron SDK", repo:"aws/neuron", note:"Graviton/Trainium RTL 闭源"}
+];
+
+const ST = {g:["🟢 有核心 RTL","g"], y:["🟡 仅硬件周边","y"], r:["🔴 无公开 RTL","r"]};
+const tbody = document.getElementById("tbody");
+const q = document.getElementById("q");
+const regSel = document.getElementById("reg");
+const countEl = document.getElementById("count");
+let st = "all";
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function render(){
+  const kw = q.value.trim().toLowerCase();
+  const rv = regSel.value;
+  const rows = DATA.filter(d => {
+    if (st !== "all" && d.st !== st) return false;
+    if (rv !== "all") {
+      if (rv === "其他") { if (["中国","美国","英国"].includes(d.reg)) return false; }
+      else if (d.reg !== rv) return false;
+    }
+    if (!kw) return true;
+    return [d.co,d.reg,d.lv,d.open,d.repo,d.note,ST[d.st][0]].join(" ").toLowerCase().includes(kw);
+  });
+  tbody.innerHTML = rows.length ? rows.map(d => `
+    <tr>
+      <td><span class="co">${esc(d.co)}</span></td>
+      <td><span class="reg">${esc(d.reg)}</span></td>
+      <td><span class="badge ${d.st}">${ST[d.st][0]}</span></td>
+      <td><span class="open">${esc(d.open)}</span></td>
+      <td><span class="repo-line"><code>${esc(d.repo)}</code></span></td>
+      <td><span class="note">${esc(d.note)}</span></td>
+    </tr>`).join("") : `<tr><td colspan="6" class="empty">没有匹配的企业，换个关键词试试。</td></tr>`;
+  countEl.textContent = `显示 ${rows.length} / ${DATA.length}`;
+}
+
+document.querySelectorAll("#st .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#st .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    st = btn.dataset.s;
+    render();
+  });
+});
+q.addEventListener("input", render);
+regSel.addEventListener("change", render);
+
+document.getElementById("csv").addEventListener("click", () => {
+  const head = ["企业","地区","开源层级","开源的到底是什么","代表项目/仓库","核心RTL状态"];
+  const lines = [head.join(",")].concat(DATA.map(d => [
+    d.co, d.reg, d.lv, d.open, d.repo, ST[d.st][0].replace(/[🟢🟡🔴]\s*/g,"")
+  ].map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "enterprise-open-source-2026.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById("s-total").textContent = DATA.length;
+document.getElementById("s-g").textContent = DATA.filter(d=>d.st==="g").length;
+document.getElementById("s-y").textContent = DATA.filter(d=>d.st==="y").length;
+document.getElementById("s-r").textContent = DATA.filter(d=>d.st==="r").length;
+
+render();
+</script>
+</body>
+</html>
