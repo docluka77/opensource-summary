@@ -1,0 +1,36 @@
+开源数字芯片设计地图（2026）
+Copyright (c) 2026 docluka77
+https://github.com/docluka77/opensource-summary
+
+内容与数据整理 / Editorial content and compilations
+
+README.md、open-source-silicon-2026.md、两个 CSV 文件和网页中的原创文字、
+分析、注释，以及受保护的资料选择与编排，采用知识共享署名 4.0 国际许可协议
+（CC BY 4.0）。网页中以 JavaScript 数据形式存放的清单内容也按此范围处理。
+全文见 LICENSES/CC-BY-4.0.txt，许可摘要见 https://creativecommons.org/licenses/by/4.0/
+
+Original writing, analysis, annotations and protectable selection and
+arrangement of entries in the Markdown files, CSV tables and web pages
+are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0). This includes editorial content embedded in JavaScript data.
+See LICENSES/CC-BY-4.0.txt.
+
+网页代码 / Website code
+
+index.html、open-source-silicon-2026.html 和 enterprise-open-source-2026.html
+中的原创 HTML 结构、CSS 样式和 JavaScript 程序逻辑采用 MIT 许可证。
+全文见 LICENSES/MIT.txt。
+
+The original HTML markup, CSS and JavaScript logic in the three web pages
+are licensed under the MIT License. See LICENSES/MIT.txt.
+
+权利范围 / Scope
+
+两种许可分别适用于上述部分。复用包含两部分的完整网页时，请遵守两份许可。
+本项目不主张对客观事实的独占权。收录或链接的第三方代码、论文、文档和
+商标等权利仍归各自权利人，本项目不授予这些材料的使用权。
+
+Each license applies to its respective part. If you reuse a complete
+page containing both parts, follow both licenses. No exclusive rights
+are claimed over facts. The licenses do not grant rights in third-party
+code, papers, documentation or trademarks referenced by this project.

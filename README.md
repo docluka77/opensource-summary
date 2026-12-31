@@ -61,3 +61,18 @@
 - “未见公开流片”只代表没有公开证据，不代表不能流片；“已流片”区分投片、回片点亮与量产。
 - 各设计的代码与文档版权归原项目所有，使用时以各仓库 LICENSE 为准。
 - 本清单为公开信息整理，如发现事实错误，欢迎提 Issue/PR 指正。
+
+## 版权与许可
+
+Copyright (c) 2026 docluka77
+
+| 复用对象 | 适用许可 |
+| --- | --- |
+| Markdown、CSV 及网页中的原创分析、注释和受保护的资料选择与编排，包括脚本中嵌入的清单内容 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| 网页的原创 HTML 结构、CSS 样式和 JavaScript 程序逻辑 | [MIT](LICENSES/MIT.txt) |
+
+转载或改编原创内容时，请注明作者和来源、链接许可协议，并标明所作修改。可按下例署名，并根据实际情况调整修改说明。
+
+> docluka77，《[开源数字芯片设计地图（2026）](https://github.com/docluka77/opensource-summary)》，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本文节选了部分条目并调整了排序。
+
+复用完整网页时，还需保留代码的 MIT 版权及许可声明。客观事实与第三方材料的权利范围见[根目录许可说明](LICENSE)。
