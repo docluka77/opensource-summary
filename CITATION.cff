@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this compilation with its revision. Credit original projects separately. The website implementation has a separate MIT license."
+type: dataset
+title: "开源数字芯片设计地图（2026）"
+authors:
+  - name: "docluka77"
+    website: "https://github.com/docluka77"
+repository-code: "https://github.com/docluka77/opensource-summary"
+abstract: "数字芯片设计与企业开源情况的资料汇编，涵盖 RTL 路径、实现语言、流片状态及原始来源。本条目引用资料汇编，网页实现代码另依 MIT 许可。"
+license: CC-BY-4.0
+keywords:
+  - open hardware
+  - digital design
+  - RTL
+  - hardware survey
